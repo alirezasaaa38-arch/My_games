@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>بازی آموزشی مطالعات اجتماعی پنجم - درس دوم</title>
+<style>
+  :root {
+    --primary: #ea580c;
+    --primary-dark: #c2410c;
+    --primary-light: #ffedd5;
+    --secondary: #0284c7;
+    --secondary-dark: #0369a1;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg-grad-start: #fff7ed;
+    --bg-grad-end: #fef3c7;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: 'Vazirmatn', 'Vazir', 'IRANSans', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg-grad-start), var(--bg-grad-end));
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px;
+    line-height: 1.7;
+  }
+  .app-container {
+    width: 100%;
+    max-width: 540px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 2px solid #fed7aa;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 24px);
+    position: relative;
+  }
+  /* Header Bar */
+  .top-bar {
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top-bar-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.22);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
+  .score-badge {
+    background: #fef9c3;
+    color: #854d0e;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1.5px solid #eab308;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  /* Screens */
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 18px;
+    animation: fadeIn 0.35s ease;
+  }
+  .screen.active {
+    display: flex;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Start Screen */
+  .start-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 14px;
+  }
+  .emblem-box {
+    background: linear-gradient(145deg, #c2410c, #ea580c);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    border: 2px solid #fed7aa;
+  }
+  .hero-icon {
+    width: 96px;
+    height: 96px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border: 4px solid var(--primary);
+    margin: 4px 0;
+    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.2);
+  }
+  .book-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+  .main-title {
+    font-size: 1.55rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .sub-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 410px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin: 6px 0;
+  }
+  .feature-item {
+    background: #fffaf5;
+    border: 1.5px solid #fed7aa;
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+  }
+  .btn-outline {
+    background: #f1f5f9;
+    color: var(--text-main);
+    border: 2px solid #cbd5e1;
+  }
+  .designer-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed #fdba74;
+    width: 100%;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: bold;
+  }
+
+  /* Lesson Summary Screen */
+  .lesson-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .step-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    width: 24px;
+    border-radius: 6px;
+    background: var(--primary);
+  }
+  .lesson-card {
+    background: #fffaf5;
+    border: 2px solid #fdba74;
+    border-radius: 20px;
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .lesson-card-badge {
+    align-self: flex-start;
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: bold;
+  }
+  .lesson-card-title {
+    font-size: 1.2rem;
+    color: #0f172a;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lesson-list li {
+    background: #fff;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border-right: 4px solid var(--primary);
+    font-size: 0.94rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .highlight-box {
+    background: #e0f2fe;
+    border: 1.5px solid #0284c7;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #0c4a6e;
+    font-weight: bold;
+  }
+  .nav-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* Game Screen */
+  .progress-wrap {
+    margin-bottom: 14px;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, var(--primary));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .stage-type-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 13px 16px;
+    text-align: right;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #fff7ed;
+  }
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  /* Fill in the blank */
+  .blank-sentence {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 1.02rem;
+    font-weight: bold;
+    line-height: 2;
+    margin-bottom: 14px;
+    border: 2px dashed #94a3b8;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 105px;
+    padding: 2px 12px;
+    background: #fff;
+    border-bottom: 3px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary-dark);
+    text-align: center;
+    margin: 0 4px;
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .chip-btn {
+    background: #fff;
+    border: 2px solid var(--primary);
+    color: var(--primary-dark);
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+  }
+  .chip-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Sorting / Categorization */
+  .sort-item-card {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 2px solid var(--primary);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #7c2d12;
+    margin-bottom: 14px;
+  }
+  .sort-buckets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .bucket-btn {
+    background: #fff;
+    border: 2.5px solid #94a3b8;
+    border-radius: 18px;
+    padding: 18px 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .bucket-btn:active {
+    transform: scale(0.96);
+  }
+  .bucket-a {
+    border-color: #16a34a;
+    color: #15803d;
+    background: #f0fdf4;
+  }
+  .bucket-b {
+    border-color: #dc2626;
+    color: #b91c1c;
+    background: #fef2f2;
+  }
+
+  /* Matching Game */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .match-card.selected {
+    background: #ffedd5;
+    border-color: var(--primary);
+    color: #7c2d12;
+    transform: scale(1.02);
+  }
+  .match-card.matched {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    opacity: 0.85;
+    cursor: default;
+  }
+  .match-card.shake {
+    animation: shake 0.4s;
+    background: var(--danger-bg);
+    border-color: var(--danger);
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* True / False */
+  .tf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .tf-btn {
+    padding: 18px;
+    border-radius: 18px;
+    border: 2.5px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+  }
+  .tf-true {
+    border-color: #16a34a;
+    color: #15803d;
+    background: #f0fdf4;
+  }
+  .tf-false {
+    border-color: #dc2626;
+    color: #b91c1c;
+    background: #fef2f2;
+  }
+
+  /* Multi-Select Checkboxes */
+  .multi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .multi-item {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: bold;
+    text-align: right;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .multi-item.picked {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0c4a6e;
+  }
+  .multi-item.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+  .multi-item.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn 0.3s ease;
+  }
+  .feedback-box.show {
+    display: flex;
+  }
+  .feedback-box.is-correct {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+  .feedback-box.is-wrong {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+    color: #7f1d1d;
+  }
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .feedback-exp {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Result Screen */
+  .result-box {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 14px;
+  }
+  .stars-row {
+    font-size: 2.6rem;
+    letter-spacing: 4px;
+  }
+  .final-score-card {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 16px 24px;
+    width: 100%;
+  }
+  .final-score-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+  }
+  .certificate-note {
+    background: #e0f2fe;
+    border: 1.5px solid #0284c7;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #0c4a6e;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-title">
+      <span>📘</span>
+      <span>مطالعات اجتماعی پنجم</span>
+    </div>
+    <div class="top-controls">
+      <div class="score-badge" id="scoreBadge" style="display:none;">
+        <span>⭐</span>
+        <span id="scoreText">۰</span>
+      </div>
+      <button class="icon-btn" id="lessonQuickBtn" title="مرور درسنامه" style="display:none;" onclick="openLessonFromGame()">📖</button>
+      <button class="icon-btn" id="soundBtn" title="قطع و وصل صدا" onclick="toggleSound()">🔊</button>
+    </div>
+  </div>
+
+  <!-- Screen 1: Start Screen -->
+  <div class="screen active" id="startScreen">
+    <div class="start-hero">
+      <div class="emblem-box">🏛️ طراحی و تولید: آموزش و پرورش استان کرمانشاه</div>
+      <div class="hero-icon">🎭</div>
+      <div class="book-tag">فصل اول: زندگی با دیگران • چاپ ۱۴۰۵</div>
+      <h1 class="main-title">درس ۲: احساسات ما</h1>
+      <p class="sub-desc">ابتدا درسنامه کامل شادی، غم و اندوه، ترس‌های به‌جا و نابه‌جا و راه‌های مقابله با آن‌ها را مرور می‌کنیم و سپس وارد ۸ چالش متنوع می‌شویم!</p>
+      
+      <div class="features-grid">
+        <div class="feature-item">📖 درسنامه دقیق کتاب</div>
+        <div class="feature-item">🧩 ۸ چالش متنوع</div>
+        <div class="feature-item">💡 توضیح آموزشی پاسخ‌ها</div>
+        <div class="feature-item">🏆 کارنامه و امتیازدهی</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startLesson()">
+        <span>شروع یادگیری و بازی</span>
+        <span>⬅️</span>
+      </button>
+    </div>
+    <div class="designer-footer">
+      تهیه شده ویژه دانش‌آموزان پایه پنجم ابتدایی • آموزش و پرورش استان کرمانشاه
+    </div>
+  </div>
+
+  <!-- Screen 2: Lesson Summary Screen -->
+  <div class="screen" id="lessonScreen">
+    <div class="lesson-header">
+      <span style="font-weight:800; color:var(--primary-dark);">📖 مرور درسنامه کتاب</span>
+      <div class="step-dots" id="lessonDots"></div>
+    </div>
+
+    <div class="lesson-card" id="lessonCardContent"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" id="prevLessonBtn" onclick="prevLesson()" style="flex:1;">قبلی</button>
+      <button class="btn btn-primary" id="nextLessonBtn" onclick="nextLesson()" style="flex:2;">بعدی ⬅️</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Game Screen -->
+  <div class="screen" id="gameScreen">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="stageCounter">مرحله ۱ از ۸</span>
+        <span id="stageCategory">چالش آموزشی</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div id="gamePlayArea" style="flex:1; display:flex; flex-direction:column;"></div>
+
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div class="feedback-exp" id="feedbackExp"></div>
+      <button class="btn btn-primary" id="nextStageBtn" onclick="nextStage()" style="margin-top:6px;">مرحله بعدی ⬅️</button>
+    </div>
+  </div>
+
+  <!-- Screen 4: Result Screen -->
+  <div class="screen" id="resultScreen">
+    <div class="result-box">
+      <div class="stars-row" id="finalStars">⭐⭐⭐</div>
+      <h2 class="main-title" id="resultHeadline">آفرین قهرمان شناخت احساسات!</h2>
+      <div class="final-score-card">
+        <div style="font-size:0.9rem; color:var(--text-muted); font-weight:bold;">امتیاز نهایی شما در درس دوم</div>
+        <div class="final-score-num" id="finalScoreDisplay">۸۰ از ۸۰</div>
+        <div style="font-size:0.88rem; margin-top:4px; font-weight:bold;" id="correctCountDisplay">پاسخ درست: ۸ از ۸ مرحله</div>
+      </div>
+      <div class="certificate-note" id="resultAdvice">
+        شما به خوبی با تفاوت احساسات خوشایند و ناخوشایند، ترس به‌جا و نابه‌جا و روش‌های مدیریت غم و ترس آشنا شدید.
+      </div>
+      <button class="btn btn-secondary" onclick="restartAll()">🔄 بازی مجدد از ابتدا</button>
+      <button class="btn btn-outline" onclick="reviewLessonAgain()">📖 مرور دوباره درسنامه</button>
+    </div>
+    <div class="designer-footer">
+      طراح و تولیدکننده: آموزش و پرورش استان کرمانشاه • چاپ ۱۴۰۵
+    </div>
+  </div>
+</div>
+
+<script>
+  function toFa(num) {
+    const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    return num.toString().replace(/\d/g, x => faDigits[x]);
+  }
+
+  // Web Audio API Sound Effects
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    } else if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'win') {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(freq, now + idx * 0.12);
+        g.gain.setValueAtTime(0.15, now + idx * 0.12);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+        o.start(now + idx * 0.12);
+        o.stop(now + idx * 0.12 + 0.35);
+      });
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) playTone('click');
+  }
+
+  // Lesson Summary Slides (Exact match with pages 7-11 of 1405 Textbook)
+  const lessonSlides = [
+    {
+      badge: "کارت ۱ از ۵ • صفحه ۷ و ۸ کتاب",
+      title: "😊 احساسات خوشایند، ناخوشایند و شادی",
+      points: [
+        "همه ما در طول روز در موقعیت‌های مختلف احساسات گوناگونی داریم که برخی <strong>خوشایند</strong> (تأثیر خوب می‌گذارند و دوستشان داریم) و برخی <strong>ناخوشایندند</strong> (می‌خواهیم از آن‌ها دور شویم).",
+        "<strong>شادی:</strong> احساسی خوشایند است که هم خود ما می‌توانیم آن را در خودمان به وجود بیاوریم و هم دیگران با انجام دادن کارهایی این احساس را در ما ایجاد می‌کنند.",
+        "دیدن، شنیدن، انجام دادن کارهای خوب و فکر کردن به موضوعات زیبا می‌تواند ما را شاد کند."
+      ],
+      tip: "نکته طلایی: گرفتن جایزه از معلم به خاطر تلاش‌ها، نمونه‌ای از ایجاد احساس شادی است."
+    },
+    {
+      badge: "کارت ۲ از ۵ • صفحه ۹ کتاب",
+      title: "😢 غم و اندوه (احساسی طبیعی)",
+      points: [
+        "احساس غم و اندوه یک <strong>احساس طبیعی (عادی)</strong> است و همه انسان‌ها در زندگی گاهی شاد و گاهی غمگین می‌شوند.",
+        "عوامل غم و اندوه: گاهی رفتارهای دیگران، گاهی کارهای خودمان (مثل مواظب نبودن از وسایل و گم کردن دفتر و کتاب) و گاهی حوادثی مثل جدایی از دوستان، بیماری یا مرگ عزیزان باعث غم ما می‌شود."
+      ],
+      tip: "نکته طلایی: احساس غم طبیعی است، اما همیشگی نیست و می‌توانیم با راه‌های درست آن را برطرف کنیم."
+    },
+    {
+      badge: "کارت ۳ از ۵ • صفحه ۹ کتاب",
+      title: "🌈 راه‌های برطرف کردن احساس غم و اندوه",
+      points: [
+        "دعا کنیم و از خداوند بزرگ برای برطرف شدن اندوهمان کمک بگیریم.",
+        "به خودمان دلداری بدهیم، درباره علت اندوه فکر کنیم و راهی برای برطرف کردن آن پیدا کنیم.",
+        "با بزرگ‌ترها (پدر و مادر، معلم، مشاور مدرسه، پدربزرگ و...) صحبت و مشورت کنیم.",
+        "درباره احساس اندوه بنویسیم یا نقاشی کنیم و با انجام کارهای شاد یا کمک به دیگران کمتر به ناراحتی فکر کنیم."
+      ],
+      tip: "نکته طلایی: مشورت کردن با بزرگ‌ترها و کمک به دیگران یکی از بهترین راه‌های آرام شدن در زمان غم است."
+    },
+    {
+      badge: "کارت ۴ از ۵ • صفحه ۱۰ کتاب",
+      title: "😨 ترس به جا و ترس نابه جا",
+      points: [
+        "<strong>ترس به جا:</strong> خداوند برای محافظت و مقابله با خطر در وجود انسان و جانوران قرار داده است؛ مثل ترس از حیوانات درنده و موذی، ترس از بلندی و ترس از صداهای وحشتناک و مهیب.",
+        "<strong>ترس نابه جا (نادرست):</strong> ترس‌هایی که خطر واقعی ندارند و اگر به طور دائمی و طولانی فکر ما را مشغول کنند مشکل‌ساز می‌شوند؛ مانند ترس از تاریکی اتاق، امتحان، موجودات خیالی (غول و هیولا)، آمپول و دندان‌پزشکی."
+      ],
+      tip: "نکته طلایی: به کسی که ترس به‌جا دارد نباید «ترسو» بگوییم، چون این ترس جان او را از خطر حفظ می‌کند."
+    },
+    {
+      badge: "کارت ۵ از ۵ • صفحه ۱۱ کتاب",
+      title: "🛡️ با ترس‌هایمان چگونه برخورد کنیم؟",
+      points: [
+        "ابتدا چیزی را که از آن می‌ترسیم و میزان ترس خود را مشخص کنیم؛ سپس فکر کنیم آیا ترسمان به‌جاست یا نه و علت آن چیست.",
+        "با بزرگ‌ترها مشورت کنیم و هنگام روبه‌رو شدن با ترس، از <strong>نام و یاد خدا</strong> کمک بگیریم.",
+        "ترس یک‌باره از بین نمی‌رود؛ باید <strong>کم‌کم و به مرور زمان</strong> با آن پدیده روبه‌رو شویم، درباره آن صحبت کنیم یا نقاشی بکشیم.",
+        "<strong>هرگز برای شوخی و تفریح دیگران را نترسانیم</strong> و در انتخاب فیلم‌ها و بازی‌های رایانه‌ای به <strong>رده‌بندی سنی</strong> آن‌ها توجه کنیم."
+      ],
+      tip: "حالا که تمام نکات درس دوم را خواندی، آماده‌ای وارد چالش‌های بازی شوی!"
+    }
+  ];
+
+  // 8 Diverse Game Stages for Lesson 2
+  const gameStages = [
+    {
+      type: "match",
+      category: "چالش ۱ • تطبیق موقعیت و احساس (فعالیت ۱ کتاب)",
+      question: "هر موقعیت را به احساسی که در انسان ایجاد می‌کند وصل کنید (ابتدا ستون راست و سپس جفت آن در ستون چپ را لمس کنید):",
+      pairs: [
+        { left: "رفتن دوست صمیمی به محله‌ای دیگر", right: "غم و اندوه" },
+        { left: "عوض کردن شبکه تلویزیون توسط برادر هنگام فیلم", right: "خشم و عصبانیت" },
+        { left: "شنیدن ناگهانی صدای انفجار ترقه در کوچه خلوت", right: "ترس" },
+        { left: "گرفتن جایزه خوب از معلم به خاطر تلاش‌ها", right: "شادی" }
+      ],
+      explanation: "عالی بود! این چهار موقعیت دقیقاً از فعالیت ۱ صفحه ۷ کتاب مطالعات اجتماعی استخراج شده‌اند."
+    },
+    {
+      type: "sort",
+      category: "چالش ۲ • دسته‌بندی ترس‌ها (صفحه ۱۰ کتاب)",
+      question: "هر مورد نمونه‌ای از «ترس به‌جا» است یا «ترس نابه‌جا»؟ دکمه مناسب را لمس کنید:",
+      items: [
+        { text: "ترس از حیوانات درنده و موذی", owner: "beja" },
+        { text: "ترس از موجودات خیالی مانند غول و هیولا", owner: "nabeja" },
+        { text: "ترس از بلندی و پرت شدن از ارتفاع", owner: "beja" },
+        { text: "ترس از تاریکی اتاق یا خانه", owner: "nabeja" },
+        { text: "ترس از رفتن به دندان‌پزشکی و آمپول", owner: "nabeja" }
+      ],
+      explanation: "آفرین! ترس از حیوانات درنده و بلندی برای محافظت از جان ماست و «ترس به‌جا» است؛ اما ترس از تاریکی، غول و هیولا و دندان‌پزشکی «ترس نابه‌جا» محسوب می‌شود."
+    },
+    {
+      type: "blank",
+      category: "چالش ۳ • تکمیل متن کتاب درسی",
+      question: "جاهای خالی را با واژه‌های دقیق کتاب درسی تکمیل کنید:",
+      sentenceParts: ["خداوند ترس‌های ", " را برای مقابله با ", " در وجود جانداران قرار داده است و این ترس‌ها از انسان ", " می‌کنند."],
+      blanksCount: 3,
+      chips: ["به‌جا", "خطر", "محافظت", "نابه‌جا"],
+      correctAnswers: ["به‌جا", "خطر", "محافظت"],
+      explanation: "طبق صفحه ۱۰ کتاب: ترس‌های «به‌جا» از انسان «محافظت» می‌کنند و خداوند آن‌ها را برای مقابله با «خطر» در وجود جانداران قرار داده است."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۴ • تحلیل موقعیت (فعالیت ۶ کتاب)",
+      question: "کودکی می‌خواهد دستش را در لانه زنبور فرو ببرد یا دانش‌آموزی در خیابان با فرد غریبه‌ای همراه شود. چرا در این موقعیت‌ها «ترس» لازم و به‌جاست؟",
+      options: [
+        "زیرا باعث می‌شود از خطر دوری کنند و آسیب جانی نبینند.",
+        "زیرا ترسیدن در هر شرایطی نشانه ضعف است.",
+        "زیرا این ترس‌ها مربوط به موجودات خیالی هستند.",
+        "زیرا دیگران به آن‌ها خواهند خندید."
+      ],
+      correctIndex: 0,
+      explanation: "طبق فعالیت ۶ صفحه ۱۰ کتاب، اگر در این موقعیت‌ها افراد نترسند دچار آسیب جدی می‌شوند؛ پس این ترس کاملاً به‌جاست و نباید به کسی که ترس به‌جا دارد «ترسو» گفت."
+    },
+    {
+      type: "multiselect",
+      category: "چالش ۵ • انتخاب راه‌های درست (صفحه ۹ کتاب)",
+      question: "کدام گزینه‌ها از راه‌های درست برطرف کردن «احساس غم و اندوه» در کتاب درسی هستند؟ (۳ گزینه درست را انتخاب و سپس دکمه بررسی را بزنید):",
+      options: [
+        { text: "دعا کردن و کمک گرفتن از خداوند بزرگ", correct: true },
+        { text: "مشورت و صحبت با بزرگ‌ترها (پدر، مادر، معلم و مشاور)", correct: true },
+        { text: "انجام دادن کارهای شاد یا کمک به دیگران", correct: true },
+        { text: "گوشه‌گیری طولانی و سرزنش کردن همیشگی خود", correct: false }
+      ],
+      explanation: "طبق صفحه ۹ کتاب، دعا کردن، دلداری دادن به خود، مشورت با بزرگ‌ترها، نوشتن یا نقاشی کشیدن و کمک به دیگران از راه‌های برطرف کردن غم و اندوه هستند."
+    },
+    {
+      type: "truefalse",
+      category: "چالش ۶ • قوانین مقابله با ترس (صفحه ۱۱ کتاب)",
+      question: "درست یا نادرست بودن این جمله را بر اساس متن کتاب مشخص کنید:",
+      statement: "«برای اینکه ترس دوستمان بریزد، اشکالی ندارد گاهی برای شوخی و تفریح او را در تاریکی بترسانیم تا عادت کند!»",
+      isTrue: false,
+      explanation: "نادرست! در صفحه ۱۱ کتاب به صراحت تأکید شده است: «هرگز برای شوخی و تفریح، دیگران را نترسانیم»؛ زیرا این کار می‌تواند ترس‌های شدید و آسیب روحی ایجاد کند."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۷ • علت ترس در تاریکی (صفحه ۱۱ کتاب)",
+      question: "چرا وقتی همه جا تاریک است، ممکن است حتی از وسایلی که همیشه در اتاقمان وجود دارد بترسیم؟",
+      options: [
+        "چون در تاریکی این وسایل را نمی‌بینیم و شکل واقعی آن‌ها برایمان ناشناخته می‌شود.",
+        "چون وسایل اتاق در تاریکی تغییر شکل می‌دهند.",
+        "چون ترس از تاریکی یک ترس به‌جا و ضروری است.",
+        "چون هیچ راهی برای مقابله با ترس از تاریکی وجود ندارد."
+      ],
+      correctIndex: 0,
+      explanation: "طبق صفحه ۱۱ کتاب: گاهی احساس ترس ما به این دلیل است که چیزی را نمی‌شناسیم یا نمی‌بینیم؛ مثلاً در تاریکی وسایل همیشگی اتاق را نمی‌بینیم و از آن‌ها می‌ترسیم."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۸ • انتخاب هوشمندانه (صفحه ۱۱ کتاب)",
+      question: "یکی از راه‌های مهم پیشگیری از ترس‌های نابه‌جا در هنگام استفاده از تلویزیون و تلفن همراه یا رایانه چیست؟",
+      options: [
+        "توجه کردن به رده‌بندی سنی فیلم‌ها و بازی‌های رایانه‌ای",
+        "تماشای فیلم‌های ترسناک قبل از خواب",
+        "پنهان کردن ترس‌های خود از پدر و مادر و معلم",
+        "تلاش برای از بین بردن یک‌باره و ناگهانی همه ترس‌ها"
+      ],
+      correctIndex: 0,
+      explanation: "آفرین! طبق آخرین نکته صفحه ۱۱ کتاب، باید در انتخاب فیلم‌ها و بازی‌های رایانه‌ای به «رده‌بندی سنی» آن‌ها توجه کنیم."
+    }
+  ];
+
+  // State
+  let currentLessonIdx = 0;
+  let currentStageIdx = 0;
+  let score = 0;
+  let correctStagesCount = 0;
+  let returnToGameAfterLesson = false;
+
+  // Stage-specific states
+  let blankSelections = [];
+  let sortSubIdx = 0;
+  let sortMistakes = 0;
+  let selectedLeftIdx = null;
+  let matchedCount = 0;
+  let matchMistakes = 0;
+  let multiPicked = new Set();
+
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function updateScoreUI() {
+    document.getElementById('scoreText').textContent = toFa(score);
+  }
+
+  function startLesson() {
+    playTone('click');
+    returnToGameAfterLesson = false;
+    currentLessonIdx = 0;
+    document.getElementById('scoreBadge').style.display = 'none';
+    document.getElementById('lessonQuickBtn').style.display = 'none';
+    renderLessonSlide();
+    showScreen('lessonScreen');
+  }
+
+  function openLessonFromGame() {
+    playTone('click');
+    returnToGameAfterLesson = true;
+    currentLessonIdx = 0;
+    renderLessonSlide();
+    showScreen('lessonScreen');
+  }
+
+  function renderLessonSlide() {
+    const slide = lessonSlides[currentLessonIdx];
+    const dotsWrap = document.getElementById('lessonDots');
+    dotsWrap.innerHTML = lessonSlides.map((_, i) =>
+      `<div class="dot ${i === currentLessonIdx ? 'active' : ''}"></div>`
+    ).join('');
+
+    const card = document.getElementById('lessonCardContent');
+    card.innerHTML = `
+      <div class="lesson-card-badge">${slide.badge}</div>
+      <div class="lesson-card-title">${slide.title}</div>
+      <ul class="lesson-list">
+        ${slide.points.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+      <div class="highlight-box">💡 ${slide.tip}</div>
+    `;
+
+    const prevBtn = document.getElementById('prevLessonBtn');
+    const nextBtn = document.getElementById('nextLessonBtn');
+    prevBtn.style.visibility = currentLessonIdx === 0 ? 'hidden' : 'visible';
+
+    if (currentLessonIdx === lessonSlides.length - 1) {
+      nextBtn.innerHTML = returnToGameAfterLesson ? 'بازگشت به بازی 🎮' : 'شروع چالش‌های بازی 🎮';
+      nextBtn.className = 'btn btn-secondary';
+    } else {
+      nextBtn.innerHTML = 'کارت بعدی ⬅️';
+      nextBtn.className = 'btn btn-primary';
+    }
+  }
+
+  function prevLesson() {
+    if (currentLessonIdx > 0) {
+      playTone('click');
+      currentLessonIdx--;
+      renderLessonSlide();
+    }
+  }
+
+  function nextLesson() {
+    playTone('click');
+    if (currentLessonIdx < lessonSlides.length - 1) {
+      currentLessonIdx++;
+      renderLessonSlide();
+    } else {
+      if (returnToGameAfterLesson) {
+        showScreen('gameScreen');
+      } else {
+        startGame();
+      }
+    }
+  }
+
+  function startGame() {
+    currentStageIdx = 0;
+    score = 0;
+    correctStagesCount = 0;
+    updateScoreUI();
+    document.getElementById('scoreBadge').style.display = 'flex';
+    document.getElementById('lessonQuickBtn').style.display = 'flex';
+    renderStage();
+    showScreen('gameScreen');
+  }
+
+  function renderStage() {
+    const stage = gameStages[currentStageIdx];
+    const total = gameStages.length;
+
+    document.getElementById('stageCounter').textContent = `مرحله ${toFa(currentStageIdx + 1)} از ${toFa(total)}`;
+    document.getElementById('stageCategory').textContent = stage.category;
+    document.getElementById('progressFill').style.width = `${(currentStageIdx / total) * 100}%`;
+
+    const fb = document.getElementById('feedbackBox');
+    fb.classList.remove('show', 'is-correct', 'is-wrong');
+
+    const area = document.getElementById('gamePlayArea');
+    area.innerHTML = '';
+
+    if (stage.type === 'mcq') {
+      renderMCQ(stage, area);
+    } else if (stage.type === 'blank') {
+      renderBlank(stage, area);
+    } else if (stage.type === 'sort') {
+      renderSort(stage, area);
+    } else if (stage.type === 'truefalse') {
+      renderTrueFalse(stage, area);
+    } else if (stage.type === 'match') {
+      renderMatch(stage, area);
+    } else if (stage.type === 'multiselect') {
+      renderMultiSelect(stage, area);
+    }
+  }
+
+  // 1. MCQ
+  function renderMCQ(stage, container) {
+    const indexed = stage.options.map((opt, idx) => ({ text: opt, isCorrect: idx === stage.correctIndex }));
+    indexed.sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">انتخاب بهترین پاسخ</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="options-list" id="mcqOptions">
+        ${indexed.map(opt => `
+          <button class="option-btn" data-correct="${opt.isCorrect}" onclick="handleMCQ(this)">
+            <span>${opt.text}</span>
+            <span class="opt-icon">⚪</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function handleMCQ(btn) {
+    const isCorrect = btn.getAttribute('data-correct') === 'true';
+    const allBtns = document.querySelectorAll('#mcqOptions .option-btn');
+    allBtns.forEach(b => {
+      b.disabled = true;
+      if (b.getAttribute('data-correct') === 'true') {
+        b.classList.add('correct');
+        b.querySelector('.opt-icon').textContent = '✅';
+      }
+    });
+
+    if (!isCorrect) {
+      btn.classList.add('wrong');
+      btn.querySelector('.opt-icon').textContent = '❌';
+    }
+    finishStage(isCorrect);
+  }
+
+  // 2. Fill in the Blank
+  function renderBlank(stage, container) {
+    blankSelections = [];
+    const shuffledChips = [...stage.chips].sort(() => Math.random() - 0.5);
+
+    let sentenceHTML = '';
+    for (let i = 0; i < stage.sentenceParts.length; i++) {
+      sentenceHTML += stage.sentenceParts[i];
+      if (i < stage.blanksCount) {
+        sentenceHTML += `<span class="blank-slot" id="blankSlot${i}">...</span>`;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="stage-type-tag">تکمیل متن کتاب درسی</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="blank-sentence">${sentenceHTML}</div>
+      <div class="chips-wrap" id="chipsWrap">
+        ${shuffledChips.map(c => `<button class="chip-btn" onclick="selectBlankChip(this, '${c}')">${c}</button>`).join('')}
+      </div>
+      <button class="btn btn-outline" id="resetBlankBtn" onclick="renderStage()" style="margin-top:12px; padding:10px;">🔄 پاک کردن و انتخاب دوباره</button>
+    `;
+  }
+
+  function selectBlankChip(btn, word) {
+    const stage = gameStages[currentStageIdx];
+    if (blankSelections.length >= stage.blanksCount) return;
+
+    playTone('click');
+    const slotIdx = blankSelections.length;
+    document.getElementById(`blankSlot${slotIdx}`).textContent = word;
+    blankSelections.push(word);
+    btn.style.visibility = 'hidden';
+
+    if (blankSelections.length === stage.blanksCount) {
+      document.getElementById('resetBlankBtn').style.display = 'none';
+      const isCorrect = blankSelections.every((val, idx) => val === stage.correctAnswers[idx]);
+      for (let i = 0; i < stage.blanksCount; i++) {
+        const slot = document.getElementById(`blankSlot${i}`);
+        slot.textContent = stage.correctAnswers[i];
+        slot.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+        slot.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+      }
+      finishStage(isCorrect);
+    }
+  }
+
+  // 3. Sorting
+  function renderSort(stage, container) {
+    sortSubIdx = 0;
+    sortMistakes = 0;
+    updateSortUI(stage, container);
+  }
+
+  function updateSortUI(stage, container) {
+    const item = stage.items[sortSubIdx];
+    container.innerHTML = `
+      <div class="stage-type-tag">دسته‌بندی (مورد ${toFa(sortSubIdx + 1)} از ${toFa(stage.items.length)})</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="sort-item-card">«${item.text}»</div>
+      <div class="sort-buckets">
+        <button class="bucket-btn bucket-a" onclick="handleSort('beja')">
+          <span style="font-size:2rem;">🛡️</span>
+          <span>ترس به‌جا</span>
+        </button>
+        <button class="bucket-btn bucket-b" onclick="handleSort('nabeja')">
+          <span style="font-size:2rem;">👻</span>
+          <span>ترس نابه‌جا</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function handleSort(chosenOwner) {
+    const stage = gameStages[currentStageIdx];
+    const currentItem = stage.items[sortSubIdx];
+    if (chosenOwner === currentItem.owner) {
+      playTone('correct');
+      sortSubIdx++;
+      if (sortSubIdx < stage.items.length) {
+        updateSortUI(stage, document.getElementById('gamePlayArea'));
+      } else {
+        finishStage(sortMistakes === 0);
+      }
+    } else {
+      playTone('wrong');
+      sortMistakes++;
+      const card = document.querySelector('.sort-item-card');
+      card.style.background = '#fee2e2';
+      card.style.borderColor = '#dc2626';
+      card.style.color = '#7f1d1d';
+      setTimeout(() => {
+        if (card) {
+          card.style.background = '';
+          card.style.borderColor = '';
+          card.style.color = '';
+        }
+      }, 450);
+    }
+  }
+
+  // 4. True/False
+  function renderTrueFalse(stage, container) {
+    container.innerHTML = `
+      <div class="stage-type-tag">درست یا نادرست</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="blank-sentence" style="background:#fff7ed; border-color:#ea580c;">${stage.statement}</div>
+      <div class="tf-grid" id="tfGrid">
+        <button class="tf-btn tf-true" onclick="handleTF(true)">
+          <span style="font-size:1.8rem;">✅</span>
+          <span>درست است</span>
+        </button>
+        <button class="tf-btn tf-false" onclick="handleTF(false)">
+          <span style="font-size:1.8rem;">❌</span>
+          <span>نادرست است</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function handleTF(userChoice) {
+    const stage = gameStages[currentStageIdx];
+    document.querySelectorAll('#tfGrid button').forEach(b => b.disabled = true);
+    finishStage(userChoice === stage.isTrue);
+  }
+
+  // 5. Matching
+  function renderMatch(stage, container) {
+    selectedLeftIdx = null;
+    matchedCount = 0;
+    matchMistakes = 0;
+
+    const leftItems = stage.pairs.map((p, idx) => ({ text: p.left, idx }));
+    const rightItems = stage.pairs.map((p, idx) => ({ text: p.right, idx })).sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">وصل کردن مفاهیم مرتبط</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="match-grid">
+        <div class="match-col" id="leftCol">
+          ${leftItems.map(item => `<button class="match-card" data-idx="${item.idx}" onclick="selectMatchLeft(this, ${item.idx})">${item.text}</button>`).join('')}
+        </div>
+        <div class="match-col" id="rightCol">
+          ${rightItems.map(item => `<button class="match-card" data-idx="${item.idx}" onclick="selectMatchRight(this, ${item.idx})">${item.text}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function selectMatchLeft(btn, idx) {
+    if (btn.classList.contains('matched')) return;
+    playTone('click');
+    document.querySelectorAll('#leftCol .match-card').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedLeftIdx = idx;
+  }
+
+  function selectMatchRight(btn, rightIdx) {
+    if (btn.classList.contains('matched') || selectedLeftIdx === null) return;
+    const stage = gameStages[currentStageIdx];
+
+    if (selectedLeftIdx === rightIdx) {
+      playTone('correct');
+      const leftBtn = document.querySelector(`#leftCol .match-card[data-idx="${selectedLeftIdx}"]`);
+      leftBtn.classList.remove('selected');
+      leftBtn.classList.add('matched');
+      btn.classList.add('matched');
+      selectedLeftIdx = null;
+      matchedCount++;
+
+      if (matchedCount === stage.pairs.length) {
+        finishStage(matchMistakes === 0);
+      }
+    } else {
+      playTone('wrong');
+      matchMistakes++;
+      btn.classList.add('shake');
+      setTimeout(() => btn.classList.remove('shake'), 400);
+    }
+  }
+
+  // 6. Multi-Select Checkboxes
+  function renderMultiSelect(stage, container) {
+    multiPicked = new Set();
+    const indexed = stage.options.map((opt, idx) => ({ ...opt, idx })).sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">انتخاب چندگانه (۳ مورد درست)</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="multi-list" id="multiList">
+        ${indexed.map(opt => `
+          <button class="multi-item" data-idx="${opt.idx}" data-correct="${opt.correct}" onclick="toggleMultiItem(this, ${opt.idx})">
+            <span class="check-box">⬜</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join('')}
+      </div>
+      <button class="btn btn-secondary" id="submitMultiBtn" onclick="submitMulti()" style="margin-top:14px;">بررسی انتخاب‌ها ✔️</button>
+    `;
+  }
+
+  function toggleMultiItem(btn, idx) {
+    if (btn.disabled) return;
+    playTone('click');
+    if (multiPicked.has(idx)) {
+      multiPicked.delete(idx);
+      btn.classList.remove('picked');
+      btn.querySelector('.check-box').textContent = '⬜';
+    } else {
+      multiPicked.add(idx);
+      btn.classList.add('picked');
+      btn.querySelector('.check-box').textContent = '☑️';
+    }
+  }
+
+  function submitMulti() {
+    const items = document.querySelectorAll('#multiList .multi-item');
+    document.getElementById('submitMultiBtn').style.display = 'none';
+    let allRight = true;
+
+    items.forEach(btn => {
+      btn.disabled = true;
+      const idx = parseInt(btn.getAttribute('data-idx'));
+      const isCorrect = btn.getAttribute('data-correct') === 'true';
+      const isPicked = multiPicked.has(idx);
+
+      btn.classList.remove('picked');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.querySelector('.check-box').textContent = '✅';
+      } else if (isPicked && !isCorrect) {
+        btn.classList.add('wrong');
+        btn.querySelector('.check-box').textContent = '❌';
+      }
+
+      if (isCorrect !== isPicked) {
+        allRight = false;
+      }
+    });
+
+    finishStage(allRight);
+  }
+
+  // Finish Stage
+  function finishStage(isSuccess) {
+    const stage = gameStages[currentStageIdx];
+    const fb = document.getElementById('feedbackBox');
+    const fbTitle = document.getElementById('feedbackTitle');
+    const fbExp = document.getElementById('feedbackExp');
+    const nextBtn = document.getElementById('nextStageBtn');
+
+    if (isSuccess) {
+      playTone('correct');
+      score += 10;
+      correctStagesCount++;
+      updateScoreUI();
+      fb.className = 'feedback-box show is-correct';
+      fbTitle.innerHTML = '🎉 آفرین! کاملاً درست بود (+۱۰ امتیاز)';
+    } else {
+      playTone('wrong');
+      score += 3;
+      updateScoreUI();
+      fb.className = 'feedback-box show is-wrong';
+      fbTitle.innerHTML = '💡 دقت بیشتری کن! (+۳ امتیاز تلاش)';
+    }
+
+    fbExp.textContent = stage.explanation;
+    nextBtn.innerHTML = currentStageIdx === gameStages.length - 1 ? 'مشاهده کارنامه نهایی 🏆' : 'مرحله بعدی ⬅️';
+
+    setTimeout(() => {
+      fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  function nextStage() {
+    playTone('click');
+    if (currentStageIdx < gameStages.length - 1) {
+      currentStageIdx++;
+      renderStage();
+    } else {
+      showFinalResult();
+    }
+  }
+
+  function showFinalResult() {
+    playTone('win');
+    document.getElementById('progressFill').style.width = '100%';
+    const maxScore = gameStages.length * 10;
+    document.getElementById('finalScoreDisplay').textContent = `${toFa(score)} از ${toFa(maxScore)}`;
+    document.getElementById('correctCountDisplay').textContent = `تعداد مراحل بدون خطا: ${toFa(correctStagesCount)} از ${toFa(gameStages.length)} مرحله`;
+
+    const starsEl = document.getElementById('finalStars');
+    const headlineEl = document.getElementById('resultHeadline');
+    const adviceEl = document.getElementById('resultAdvice');
+
+    if (correctStagesCount >= 7) {
+      starsEl.textContent = '⭐⭐⭐';
+      headlineEl.textContent = 'فوق‌العاده! قهرمان شناخت احساسات';
+      adviceEl.textContent = 'تبریک! شما تمام مفاهیم درس دوم (شادی، غم و اندوه، ترس به‌جا و نابه‌جا) را به صورت کامل یاد گرفتید.';
+    } else if (correctStagesCount >= 4) {
+      starsEl.textContent = '⭐⭐';
+      headlineEl.textContent = 'بسیار خوب! تلاش عالی بود';
+      adviceEl.textContent = 'عملکرد خوبی داشتید. می‌توانید یک بار دیگر درسنامه را مرور کنید تا امتیاز کامل را به دست آورید.';
+    } else {
+      starsEl.textContent = '⭐';
+      headlineEl.textContent = 'شروع خوبی بود، دوباره تلاش کن!';
+      adviceEl.textContent = 'پیشنهاد می‌کنیم ابتدا کارت‌های درسنامه را با دقت مطالعه کنید و دوباره بازی را انجام دهید.';
+    }
+
+    showScreen('resultScreen');
+  }
+
+  function restartAll() {
+    playTone('click');
+    startGame();
+  }
+
+  function reviewLessonAgain() {
+    playTone('click');
+    startLesson();
+  }
+</script>
+</body>
+</html>
