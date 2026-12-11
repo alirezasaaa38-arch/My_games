@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>بازی آموزشی مطالعات اجتماعی پنجم - درس یازدهم (جامع)</title>
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #ccfbf1;
+    --secondary: #f97316;
+    --secondary-dark: #c2410c;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg-grad-start: #f0fdfa;
+    --bg-grad-end: #fff7ed;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: 'Vazirmatn', 'Vazir', 'IRANSans', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg-grad-start), var(--bg-grad-end));
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px;
+    line-height: 1.7;
+  }
+  .app-container {
+    width: 100%;
+    max-width: 540px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 2px solid #99f6e4;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 24px);
+    position: relative;
+  }
+  /* Header Bar */
+  .top-bar {
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top-bar-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.22);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
+  .score-badge {
+    background: #fef9c3;
+    color: #854d0e;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1.5px solid #eab308;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  /* Screens */
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 18px;
+    animation: fadeIn 0.35s ease;
+  }
+  .screen.active {
+    display: flex;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Start Screen */
+  .start-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 14px;
+  }
+  .emblem-box {
+    background: linear-gradient(145deg, #0f766e, #0d9488);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    border: 2px solid #99f6e4;
+  }
+  .hero-icon {
+    width: 96px;
+    height: 96px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border: 4px solid var(--primary);
+    margin: 4px 0;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.2);
+  }
+  .book-tag {
+    background: #ffedd5;
+    color: #c2410c;
+    padding: 5px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+  .main-title {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .sub-desc {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    max-width: 420px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin: 6px 0;
+  }
+  .feature-item {
+    background: #f0fdfa;
+    border: 1.5px solid #99f6e4;
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+  }
+  .btn-outline {
+    background: #f1f5f9;
+    color: var(--text-main);
+    border: 2px solid #cbd5e1;
+  }
+  .designer-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed #5eead4;
+    width: 100%;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: bold;
+  }
+
+  /* Lesson Summary Screen */
+  .lesson-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .step-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    width: 22px;
+    border-radius: 6px;
+    background: var(--primary);
+  }
+  .lesson-card {
+    background: #f0fdfa;
+    border: 2px solid #5eead4;
+    border-radius: 20px;
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .lesson-card-badge {
+    align-self: flex-start;
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: bold;
+  }
+  .lesson-card-title {
+    font-size: 1.2rem;
+    color: #0f172a;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lesson-list li {
+    background: #fff;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border-right: 4px solid var(--primary);
+    font-size: 0.94rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .highlight-box {
+    background: #ffedd5;
+    border: 1.5px solid #f97316;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #9a3412;
+    font-weight: bold;
+  }
+  .nav-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* Game Screen */
+  .progress-wrap {
+    margin-bottom: 14px;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .stage-type-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 13px 16px;
+    text-align: right;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0fdfa;
+  }
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  /* Fill in the blank */
+  .blank-sentence {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 1.02rem;
+    font-weight: bold;
+    line-height: 2;
+    margin-bottom: 14px;
+    border: 2px dashed #94a3b8;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 100px;
+    padding: 2px 10px;
+    background: #fff;
+    border-bottom: 3px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary-dark);
+    text-align: center;
+    margin: 0 4px;
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .chip-btn {
+    background: #fff;
+    border: 2px solid var(--primary);
+    color: var(--primary-dark);
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+  }
+  .chip-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Sorting / Categorization */
+  .sort-item-card {
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 2px solid var(--primary);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #134e4a;
+    margin-bottom: 14px;
+  }
+  .sort-buckets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .bucket-btn {
+    background: #fff;
+    border: 2.5px solid #94a3b8;
+    border-radius: 18px;
+    padding: 16px 10px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .bucket-btn:active {
+    transform: scale(0.96);
+  }
+  .bucket-a {
+    border-color: #0284c7;
+    color: #0369a1;
+    background: #f0f9ff;
+  }
+  .bucket-b {
+    border-color: #ea580c;
+    color: #c2410c;
+    background: #fff7ed;
+  }
+  .bucket-c {
+    border-color: #15803d;
+    color: #14532d;
+    background: #f0fdf4;
+  }
+  .bucket-d {
+    border-color: #0369a1;
+    color: #0c4a6e;
+    background: #f0f9ff;
+  }
+
+  /* Matching Game */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .match-card.selected {
+    background: #ccfbf1;
+    border-color: var(--primary);
+    color: #134e4a;
+    transform: scale(1.02);
+  }
+  .match-card.matched {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    opacity: 0.85;
+    cursor: default;
+  }
+  .match-card.shake {
+    animation: shake 0.4s;
+    background: var(--danger-bg);
+    border-color: var(--danger);
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* True / False */
+  .tf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .tf-btn {
+    padding: 18px;
+    border-radius: 18px;
+    border: 2.5px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+  }
+  .tf-true {
+    border-color: #16a34a;
+    color: #15803d;
+    background: #f0fdf4;
+  }
+  .tf-false {
+    border-color: #dc2626;
+    color: #b91c1c;
+    background: #fef2f2;
+  }
+
+  /* Multi-Select Checkboxes */
+  .multi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .multi-item {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: bold;
+    text-align: right;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .multi-item.picked {
+    background: #ffedd5;
+    border-color: #f97316;
+    color: #9a3412;
+  }
+  .multi-item.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+  .multi-item.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  /* Compass Visual Box */
+  .compass-box {
+    background: #f8fafc;
+    border: 2px solid #94a3b8;
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    gap: 6px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  .comp-cell {
+    padding: 7px 4px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .comp-center {
+    background: #0d9488;
+    color: #fff;
+    font-size: 0.92rem;
+  }
+  .comp-empty {
+    background: transparent;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn 0.3s ease;
+  }
+  .feedback-box.show {
+    display: flex;
+  }
+  .feedback-box.is-correct {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+  .feedback-box.is-wrong {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+    color: #7f1d1d;
+  }
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .feedback-exp {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Result Screen */
+  .result-box {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 14px;
+  }
+  .stars-row {
+    font-size: 2.6rem;
+    letter-spacing: 4px;
+  }
+  .final-score-card {
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 16px 24px;
+    width: 100%;
+  }
+  .final-score-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+  }
+  .certificate-note {
+    background: #ffedd5;
+    border: 1.5px solid #f97316;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #9a3412;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-title">
+      <span>📘</span>
+      <span>مطالعات اجتماعی پنجم</span>
+    </div>
+    <div class="top-controls">
+      <div class="score-badge" id="scoreBadge" style="display:none;">
+        <span>⭐</span>
+        <span id="scoreText">۰</span>
+      </div>
+      <button class="icon-btn" id="lessonQuickBtn" title="مرور درسنامه" style="display:none;" onclick="openLessonFromGame()">📖</button>
+      <button class="icon-btn" id="soundBtn" title="قطع و وصل صدا" onclick="toggleSound()">🔊</button>
+    </div>
+  </div>
+
+  <!-- Screen 1: Start Screen -->
+  <div class="screen active" id="startScreen">
+    <div class="start-hero">
+            <div class="hero-icon">🧭</div>
+      <div class="book-tag">مطالعات اجتماعی پایه پنجم</div>
+      <h1 class="main-title">درس ۱۱: کشورهای همسایه (۱ و ۲)</h1>
+      <p class="sub-desc">ابتدا درسنامه جامع هفت کشور همسایه ایران و هر چهار کشور همسایه بررسی‌شده در این درس یعنی <strong>جمهوری آذربایجان، جمهوری ارمنستان، جمهوری اسلامی پاکستان و جمهوری ترکمنستان</strong> را مرور می‌کنیم و سپس وارد ۱۰ چالش متنوع می‌شویم!</p>
+      
+      <div class="features-grid">
+        <div class="feature-item">📖 درسنامه کامل ۴ کشور</div>
+        <div class="feature-item">🧩 ۱۰ چالش متنوع</div>
+        <div class="feature-item">💡 توضیح آموزشی پاسخ‌ها</div>
+        <div class="feature-item">🏆 کارنامه و امتیازدهی</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startLesson()">
+        <span>شروع یادگیری و بازی</span>
+        <span>⬅️</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Screen 2: Lesson Summary Screen -->
+  <div class="screen" id="lessonScreen">
+    <div class="lesson-header">
+      <span style="font-weight:800; color:var(--primary-dark);">📖 مرور درسنامه جامع</span>
+      <div class="step-dots" id="lessonDots"></div>
+    </div>
+
+    <div class="lesson-card" id="lessonCardContent"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" id="prevLessonBtn" onclick="prevLesson()" style="flex:1;">قبلی</button>
+      <button class="btn btn-primary" id="nextLessonBtn" onclick="nextLesson()" style="flex:2;">بعدی ⬅️</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Game Screen -->
+  <div class="screen" id="gameScreen">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="stageCounter">مرحله ۱ از ۱۰</span>
+        <span id="stageCategory">چالش آموزشی</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div id="gamePlayArea" style="flex:1; display:flex; flex-direction:column;"></div>
+
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div class="feedback-exp" id="feedbackExp"></div>
+      <button class="btn btn-primary" id="nextStageBtn" onclick="nextStage()" style="margin-top:6px;">مرحله بعدی ⬅️</button>
+    </div>
+  </div>
+
+  <!-- Screen 4: Result Screen -->
+  <div class="screen" id="resultScreen">
+    <div class="result-box">
+      <div class="stars-row" id="finalStars">⭐⭐⭐</div>
+      <h2 class="main-title" id="resultHeadline">آفرین کاوشگر کشورهای همسایه ایران!</h2>
+      <div class="final-score-card">
+        <div style="font-size:0.9rem; color:var(--text-muted); font-weight:bold;">امتیاز نهایی شما در درس یازدهم (جامع)</div>
+        <div class="final-score-num" id="finalScoreDisplay">۱۰۰ از ۱۰۰</div>
+        <div style="font-size:0.88rem; margin-top:4px; font-weight:bold;" id="correctCountDisplay">پاسخ درست: ۱۰ از ۱۰ مرحله</div>
+      </div>
+      <div class="certificate-note" id="resultAdvice">
+        شما به خوبی با هفت کشور همسایه ایران و ویژگی‌های جمهوری آذربایجان، ارمنستان، پاکستان و ترکمنستان آشنا شدید.
+      </div>
+      <button class="btn btn-secondary" onclick="restartAll()">🔄 بازی مجدد از ابتدا</button>
+      <button class="btn btn-outline" onclick="reviewLessonAgain()">📖 مرور دوباره درسنامه</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toFa(num) {
+    const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    return num.toString().replace(/\d/g, x => faDigits[x]);
+  }
+
+  // Web Audio API Sound Effects
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    } else if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'win') {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(freq, now + idx * 0.12);
+        g.gain.setValueAtTime(0.15, now + idx * 0.12);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+        o.start(now + idx * 0.12);
+        o.stop(now + idx * 0.12 + 0.35);
+      });
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) playTone('click');
+  }
+
+  // Lesson Summary Slides (6 Cards covering both sections of Lesson 11: pages 66-75)
+  const lessonSlides = [
+    {
+      badge: "کارت ۱ از ۶ • صفحه ۶۶ و ۶۷ کتاب",
+      title: "🗺️ هفت کشور همسایه خاکی ایران",
+      points: [
+        "ایران از طریق خشکی با <strong>هفت کشور</strong> همسایه است و از همه همسایگانش <strong>پهناورتر</strong> است.",
+        "<strong>شمال ایران:</strong> ارمنستان، جمهوری آذربایجان و ترکمنستان (ترکمنستان و جمهوری آذربایجان مانند ایران به دریای خزر راه دارند).",
+        "<strong>شرق ایران:</strong> افغانستان و پاکستان (پاکستان مانند ایران به دریای عمان راه دارد) • <strong>غرب ایران:</strong> ترکیه و عراق.",
+        "<strong>پایتخت‌ها:</strong> باکو (آذربایجان)، ایروان (ارمنستان)، عشق‌آباد (ترکمنستان)، اسلام‌آباد (پاکستان)، کابل (افغانستان)، بغداد (عراق) و آنکارا (ترکیه)."
+      ],
+      tip: "نکته طلایی: کم‌وسعت‌ترین همسایه ایران «ارمنستان» و پرجمعیت‌ترین همسایه ایران «پاکستان» است."
+    },
+    {
+      badge: "کارت ۲ از ۶ • صفحه ۶۸ و ۶۹ کتاب",
+      title: "🏔️ جمهوری آذربایجان (بخش اول درس)",
+      points: [
+        "در <strong>شمال غربی ایران</strong> قرار دارد و از <strong>دو قسمت</strong> تشکیل شده (بخش بزرگ‌تر در کنار دریای خزر و بخش کوچک‌تر <strong>نخجوان</strong> است که ارمنستان بین آن دو قرار گرفته است).",
+        "پایتخت آن <strong>باکو</strong> است؛ <strong>رود ارس</strong> مرز بین ایران و آذربایجان است و شهر <strong>آستارا</strong> بین دو کشور هم‌نام است.",
+        "دارای منابع غنی <strong>نفت و گاز</strong>، باغ‌های انگور، ماهیگیری و سواحل خزر است. بیشتر مردم آن <strong>مسلمان</strong> و <strong>ترکی‌زبان</strong> هستند، <strong>جشن نوروز</strong> را باشکوه برگزار می‌کنند و در <strong>کشتی و شطرنج</strong> و غذاهایی چون <strong>پیتی</strong> و باقلوا معروف‌اند."
+      ],
+      tip: "نکته طلایی: اشتراکات ایران و آذربایجان: دین اسلام، جشن نوروز، زبان ترکی، همسایگی با دریای خزر و رود ارس."
+    },
+    {
+      badge: "کارت ۳ از ۶ • صفحه ۷۰ و ۷۱ کتاب",
+      title: "⛰️ جمهوری ارمنستان (بخش اول درس)",
+      points: [
+        "در <strong>شمال غربی ایران</strong> قرار دارد، پایتخت آن <strong>ایروان</strong> است و <strong>کم‌وسعت‌ترین</strong> همسایه ایران است.",
+        "کشوری <strong>کوهستانی</strong> است (قله‌های بالای ۴۰۰۰ متر) و <strong>به دریا راه ندارد</strong>. <strong>دریاچه آب شیرین سِوان</strong> بزرگ‌ترین دریاچه آن است و <strong>رود ارس</strong> ایران را از ارمنستان جدا می‌کند.",
+        "از نظر معادن فقیر است؛ <strong>۹۸ درصد</strong> مردم آن پیرو <strong>دین مسیح (ع)</strong> هستند و به زبان ارمنی صحبت می‌کنند. در <strong>شطرنج</strong> و صنایع دستی چوبی و غذاهای تند و <strong>ماهی ایشخان</strong> معروف‌اند."
+      ],
+      tip: "نکته طلایی: ارمنستان به هیچ دریایی راه ندارد و مواد اولیه کارخانه‌های خود را از خارج وارد می‌کند."
+    },
+    {
+      badge: "کارت ۴ از ۶ • صفحه ۷۲ و ۷۳ کتاب",
+      title: "🇵🇰 جمهوری اسلامی پاکستان (بخش دوم درس)",
+      points: [
+        "در <strong>شرق ایران</strong> واقع شده، پایتخت آن <strong>اسلام‌آباد</strong> است و <strong>پرجمعیت‌ترین کشور همسایه ایران</strong> است.",
+        "قله بلند <strong>«کی ۲»</strong> (بیش از ۸۰۰۰ متر) در شمال آن قرار دارد و جلگه حاصلخیز مرکزی آن از آبرفت <strong>رود سند</strong> تشکیل شده است.",
+        "<strong>بندر کراچی</strong> در کناره اقیانوس هند از مهم‌ترین بندرهای تجاری دنیاست؛ کشت <strong>برنج، پنبه و کنف</strong> و صنعت بافندگی (پارچه کتانی) و صنایع دستی (آینه‌دوزی و ملیله‌دوزی) در آن رونق دارد."
+      ],
+      tip: "نکته طلایی: در پاکستان جلگه وسیع رود سند باعث رونق کشاورزی و تولید پارچه‌های کتانی شده است."
+    },
+    {
+      badge: "کارت ۵ از ۶ • صفحه ۷۳ کتاب",
+      title: "🏏 فرهنگ و ورزش در پاکستان",
+      points: [
+        "بیشتر مردم پاکستان <strong>مسلمان‌اند</strong>، زبان رسمی آن‌ها <strong>«اردو»</strong> است و زبان انگلیسی نیز رواج دارد.",
+        "ورزش ملی و محبوب پاکستان <strong>هاکی روی چمن</strong> است و <strong>مسجد شاه فیصل</strong> در اسلام‌آباد از بزرگ‌ترین مسجدهای جهان است.",
+        "<strong>بریانی قورمه گوشت</strong>، <strong>پاکورا</strong> (نوعی سمبوسه) و دوغ با عصاره نیشکر از خوراکی‌های معروف پاکستان هستند و در جشن نوروز بادبادک به هوا می‌فرستند."
+      ],
+      tip: "نکته طلایی: اشتراکات ایران و پاکستان: دین اسلام، مرز مشترک خاکی، دسترسی به دریای عمان و جشن نوروز."
+    },
+    {
+      badge: "کارت ۶ از ۶ • صفحه ۷۴ و ۷۵ کتاب",
+      title: "🇹🇲 جمهوری ترکمنستان (بخش دوم درس)",
+      points: [
+        "در <strong>شمال شرقی ایران</strong> قرار دارد و پایتخت آن <strong>عشق‌آباد</strong> است. صحرای بزرگ <strong>بیابان قره‌قوم</strong> بخش عمده آن را پوشانده و آب‌وهوای آن خشک است (فقط رشته‌کوه <strong>کپه‌داغ</strong> در نزدیکی مرز ایران آب‌وهوای مناسبی دارد).",
+        "یکی از بزرگ‌ترین تولیدکنندگان <strong>گاز</strong> در جهان است و منابع نفت فراوانی دارد؛ رود <strong>آمودریا</strong> در آن به <strong>دریاچه آرال</strong> می‌ریزد.",
+        "بیشتر مردم <strong>مسلمان</strong> و ترکمنی‌زبان هستند؛ در <strong>قالی‌بافی (فرش ترکمن)</strong> و نمدمالی شهرت جهانی دارند، عید نوروز را باشکوه برگزار می‌کنند و <strong>سوارکاری</strong> و اسب‌های ترکمنی و غذاهایی مثل <strong>پلوف، چورپا و دوغ کفیر</strong> در آن معروف است."
+      ],
+      tip: "حالا که درسنامه هر دو بخش درس یازدهم را خواندی، آماده‌ای وارد ۱۰ چالش جامع شوی!"
+    }
+  ];
+
+  // 10 Comprehensive Game Stages covering both parts of Lesson 11
+  const gameStages = [
+    {
+      type: "compass_mcq",
+      category: "چالش ۱ • جهت‌یابی هفت همسایه ایران (صفحه ۶۶)",
+      question: "با توجه به نقشه همسایگان ایران در صفحه ۶۷ کتاب، کدام گزینه درباره جهت جغرافیایی همسایگان ایران کاملاً درست است؟",
+      options: [
+        "آذربایجان، ارمنستان و ترکمنستان در شمال؛ افغانستان و پاکستان در شرق؛ و ترکیه و عراق در غرب ایران‌اند.",
+        "پاکستان و افغانستان در غرب؛ و ترکیه و عراق در شرق ایران قرار دارند.",
+        "ارمنستان و آذربایجان در جنوب ایران و در کنار دریای عمان قرار دارند.",
+        "ترکمنستان در غرب ایران و هم‌مرز با عراق است."
+      ],
+      correctIndex: 0,
+      explanation: "طبق نقشه صفحات ۶۶ و ۶۷ کتاب: در شمال (آذربایجان، ارمنستان، ترکمنستان)، در شرق (افغانستان، پاکستان) و در غرب (ترکیه، عراق) با ایران همسایه هستند."
+    },
+    {
+      type: "multiselect",
+      category: "چالش ۲ • پایتخت چهار کشور درس یازدهم (جدول صفحه ۶۶)",
+      question: "کدام جفت‌های «کشور و پایتخت» در جدول صفحه ۶۶ کتاب درست آمده‌اند؟ (۲ گزینه درست را انتخاب و بررسی کنید):",
+      options: [
+        { text: "جمهوری آذربایجان ← باکو و جمهوری ارمنستان ← ایروان", correct: true },
+        { text: "جمهوری اسلامی پاکستان ← اسلام‌آباد و جمهوری ترکمنستان ← عشق‌آباد", correct: true },
+        { text: "جمهوری آذربایجان ← ایروان و جمهوری ارمنستان ← باکو", correct: false },
+        { text: "جمهوری ترکمنستان ← کابل و جمهوری اسلامی پاکستان ← بغداد", correct: false }
+      ],
+      explanation: "طبق جدول صفحه ۶۶ کتاب: باکو پایتخت آذربایجان، ایروان پایتخت ارمنستان، اسلام‌آباد پایتخت پاکستان و عشق‌آباد پایتخت ترکمنستان است."
+    },
+    {
+      type: "sort_part1",
+      category: "چالش ۳ • مقایسه آذربایجان و ارمنستان (کاربرگ ۱۰)",
+      question: "هر ویژگی مربوط به «جمهوری آذربایجان» است یا «جمهوری ارمنستان»؟ دکمه درست را لمس کنید:",
+      items: [
+        { text: "بیشتر مردم آن مسلمان‌اند، به زبان ترکی صحبت می‌کنند و عید نوروز را جشن می‌گیرند", owner: "azar" },
+        { text: "۹۸ درصد مردم پیرو دین مسیح (ع) هستند و دریاچه سوان در این کشور است", owner: "arman" },
+        { text: "دارای منابع غنی نفت و گاز، سواحل دریای خزر و بخش جداافتاده نخجوان است", owner: "azar" },
+        { text: "کم‌وسعت‌ترین همسایه ایران است و به هیچ دریایی راه ندارد", owner: "arman" }
+      ],
+      explanation: "عالی بود! آذربایجان در کنار دریای خزر و دارای نفت و گاز است و ارمنستان کم‌وسعت‌ترین همسایه ایران و محصور در خشکی است."
+    },
+    {
+      type: "sort_part2",
+      category: "چالش ۴ • مقایسه پاکستان و ترکمنستان (کاربرگ ۱۱)",
+      question: "هر ویژگی مربوط به «جمهوری اسلامی پاکستان» است یا «جمهوری ترکمنستان»؟ دکمه درست را لمس کنید:",
+      items: [
+        { text: "پرجمعیت‌ترین کشور همسایه ایران است و ورزش ملی آن هاکی روی چمن است", owner: "pak" },
+        { text: "بیابان قره‌قوم بخش عمده مساحت آن را فرا گرفته و یکی از بزرگ‌ترین تولیدکنندگان گاز جهان است", owner: "turk" },
+        { text: "بندر کراچی در کناره اقیانوس هند و قله مرتفع «کی ۲» در این کشور قرار دارند", owner: "pak" },
+        { text: "سوارکاری با اسب‌های معروف و بافت فرش ترکمن در آن شهرت جهانی دارد", owner: "turk" }
+      ],
+      explanation: "آفرین! پاکستان پرجمعیت‌ترین همسایه با بندر کراچی و ورزش هاکی روی چمن است و ترکمنستان دارای بیابان قره‌قوم، منابع گاز و ورزش سوارکاری است."
+    },
+    {
+      type: "blank",
+      category: "چالش ۵ • تکمیل مفاهیم جغرافیایی هر دو بخش",
+      question: "جاهای خالی را با نام‌های دقیق جغرافیایی کتاب درسی کامل کنید:",
+      sentenceParts: ["رود مرزی مشترک ایران با آذربایجان و ارمنستان رود ", " است؛ جلگه حاصلخیز پاکستان از آبرفت رود ", " تشکیل شده و رود پرآب ", " در ترکمنستان به دریاچه آرال می‌ریزد."],
+      blanksCount: 3,
+      chips: ["ارس", "سند", "آمودریا", "کورا"],
+      correctAnswers: ["ارس", "سند", "آمودریا"],
+      explanation: "طبق صفحات ۶۸ تا ۷۴ کتاب: رود مرزی شمال غرب «ارس»، رود بزرگ پاکستان «سند» و رود بزرگ ترکمنستان «آمودریا» است."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۶ • خوراکی‌ها و دیدنی‌های معروف چهار کشور",
+      question: "کدام گزینه درباره خوراکی‌ها یا مکان‌های دیدنی معروف این کشورها طبق متن کتاب درست است؟",
+      options: [
+        "مسجد شاه فیصل و پاکورا در پاکستان؛ و پلوف، چورپا و دوغ کفیر در ترکمنستان",
+        "پلوف و دوغ کفیر در ارمنستان؛ و ماهی ایشخان در پاکستان",
+        "مسجد شاه فیصل در ترکمنستان؛ و پیتی در ارمنستان",
+        "کلیسای زوارتنوس و ماهی ایشخان در پاکستان"
+      ],
+      correctIndex: 0,
+      explanation: "طبق جعبه‌های اطلاعاتی صفحات ۶۹ تا ۷۵ کتاب، مسجد شاه فیصل و پاکورا مربوط به پاکستان و پلوف، چورپا و دوغ کفیر مربوط به ترکمنستان هستند."
+    },
+    {
+      type: "multiselect",
+      category: "چالش ۷ • اشتراکات ایران با کشورهای همسایه (کاربرگ ۱۰ و ۱۱)",
+      question: "کدام موارد از اشتراکات فرهنگی و جغرافیایی ایران با همسایگانی چون جمهوری آذربایجان، پاکستان و ترکمنستان است؟ (۳ گزینه درست را انتخاب و بررسی کنید):",
+      options: [
+        { text: "دین اسلام (مسلمان بودن بیشتر مردم)", correct: true },
+        { text: "برگزاری جشن باستانی نوروز", correct: true },
+        { text: "داشتن مرز خاکی مشترک و پیوندهای تاریخی و هنری (مثل قالی‌بافی)", correct: true },
+        { text: "قرار داشتن در قاره آمریکای جنوبی", correct: false }
+      ],
+      explanation: "طبق کاربرگ‌های شماره ۱۰ و ۱۱ کتاب، دین اسلام، جشن نوروز، مرزهای مشترک و هنرهایی چون قالی‌بافی از مهم‌ترین اشتراکات ایران با این همسایگان است."
+    },
+    {
+      type: "truefalse",
+      category: "چالش ۸ • دسترسی همسایگان به دریاها (صفحه ۶۶ و ۷۰)",
+      question: "درست یا نادرست بودن این جمله را بر اساس نقشه و متن کتاب مشخص کنید:",
+      statement: "«جمهوری آذربایجان و ترکمنستان به دریای خزر راه دارند، پاکستان به دریای عمان راه دارد، اما ارمنستان به هیچ دریایی راه ندارد.»",
+      isTrue: true,
+      explanation: "درست است! طبق نقشه صفحه ۶۷ کتاب، آذربایجان و ترکمنستان به دریای خزر و پاکستان به دریای عمان دسترسی دارند اما ارمنستان محصور در خشکی است."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۹ • آب‌وهوای ترکمنستان و رشته‌کوه کپه‌داغ (صفحه ۷۴)",
+      question: "آب‌وهوای بیشتر سرزمین ترکمنستان چگونه است و کدام ناحیه آن در نزدیکی مرز ایران آب‌وهوای مناسبی دارد؟",
+      options: [
+        "آب‌وهوای خشک دارد و ناحیه رشته‌کوه «کپه‌داغ» در نزدیکی مرز ایران دارای آب‌وهوای مناسب است.",
+        "آب‌وهوای استوایی دارد و هر روز در بیابان قره‌قوم باران می‌بارد.",
+        "تمام مساحت آن پوشیده از یخچال‌های قطبی است.",
+        "در کنار اقیانوس اطلس قرار دارد و آب‌وهوای بسیار مرطوب دارد."
+      ],
+      correctIndex: 0,
+      explanation: "طبق صفحه ۷۴ کتاب، آب‌وهوای ترکمنستان خشک است و تنها ناحیه رشته‌کوه «کپه‌داغ» در جنوب و نزدیکی مرز ایران دارای آب‌وهوای مناسب است."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۱۰ • کشاورزی و صنایع پاکستان و ارمنستان (کاربرگ ۱۰ و ۱۱)",
+      question: "کدام یک از مقایسه‌های اقتصادی زیر بین «پاکستان» و «ارمنستان» کاملاً درست است؟",
+      options: [
+        "پاکستان جلگه‌های حاصلخیز برای کشت برنج و پنبه دارد، اما ارمنستان از نظر معادن فقیر است و مواد اولیه کارخانه‌ها را وارد می‌کند.",
+        "ارمنستان بزرگ‌ترین صادرکننده نفت و گاز جهان است و پاکستان به دریا راه ندارد.",
+        "در پاکستان هیچ محصول کشاورزی کشت نمی‌شود و مردم فقط به شکار قطبی می‌پردازند.",
+        "هر دو کشور در جزایر اقیانوس آرام قرار دارند."
+      ],
+      correctIndex: 0,
+      explanation: "آفرین! طبق صفحات ۷۱ و ۷۳ کتاب، پاکستان جلگه‌های وسیع برای کشت برنج، پنبه و کنف دارد و ارمنستان از نظر معادن فقیر است و مواد اولیه صنایع را از خارج وارد می‌کند."
+    }
+  ];
+
+  // App State
+  let currentLessonIdx = 0;
+  let currentStageIdx = 0;
+  let score = 0;
+  let correctStagesCount = 0;
+  let returnToGameAfterLesson = false;
+
+  // Stage-specific states
+  let blankSelections = [];
+  let sortSubIdx = 0;
+  let sortMistakes = 0;
+  let selectedLeftIdx = null;
+  let matchedCount = 0;
+  let matchMistakes = 0;
+  let multiPicked = new Set();
+
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function updateScoreUI() {
+    document.getElementById('scoreText').textContent = toFa(score);
+  }
+
+  function startLesson() {
+    playTone('click');
+    returnToGameAfterLesson = false;
+    currentLessonIdx = 0;
+    document.getElementById('scoreBadge').style.display = 'none';
+    document.getElementById('lessonQuickBtn').style.display = 'none';
+    renderLessonSlide();
+    showScreen('lessonScreen');
+  }
+
+  function openLessonFromGame() {
+    playTone('click');
+    returnToGameAfterLesson = true;
+    currentLessonIdx = 0;
+    renderLessonSlide();
+    showScreen('lessonScreen');
+  }
+
+  function renderLessonSlide() {
+    const slide = lessonSlides[currentLessonIdx];
+    const dotsWrap = document.getElementById('lessonDots');
+    dotsWrap.innerHTML = lessonSlides.map((_, i) =>
+      `<div class="dot ${i === currentLessonIdx ? 'active' : ''}"></div>`
+    ).join('');
+
+    const card = document.getElementById('lessonCardContent');
+    card.innerHTML = `
+      <div class="lesson-card-badge">${slide.badge}</div>
+      <div class="lesson-card-title">${slide.title}</div>
+      <ul class="lesson-list">
+        ${slide.points.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+      <div class="highlight-box">💡 ${slide.tip}</div>
+    `;
+
+    const prevBtn = document.getElementById('prevLessonBtn');
+    const nextBtn = document.getElementById('nextLessonBtn');
+    prevBtn.style.visibility = currentLessonIdx === 0 ? 'hidden' : 'visible';
+
+    if (currentLessonIdx === lessonSlides.length - 1) {
+      nextBtn.innerHTML = returnToGameAfterLesson ? 'بازگشت به بازی 🎮' : 'شروع ۱۰ چالش جامع 🎮';
+      nextBtn.className = 'btn btn-secondary';
+    } else {
+      nextBtn.innerHTML = 'کارت بعدی ⬅️';
+      nextBtn.className = 'btn btn-primary';
+    }
+  }
+
+  function prevLesson() {
+    if (currentLessonIdx > 0) {
+      playTone('click');
+      currentLessonIdx--;
+      renderLessonSlide();
+    }
+  }
+
+  function nextLesson() {
+    playTone('click');
+    if (currentLessonIdx < lessonSlides.length - 1) {
+      currentLessonIdx++;
+      renderLessonSlide();
+    } else {
+      if (returnToGameAfterLesson) {
+        showScreen('gameScreen');
+      } else {
+        startGame();
+      }
+    }
+  }
+
+  function startGame() {
+    currentStageIdx = 0;
+    score = 0;
+    correctStagesCount = 0;
+    updateScoreUI();
+    document.getElementById('scoreBadge').style.display = 'flex';
+    document.getElementById('lessonQuickBtn').style.display = 'flex';
+    renderStage();
+    showScreen('gameScreen');
+  }
+
+  function renderStage() {
+    const stage = gameStages[currentStageIdx];
+    const total = gameStages.length;
+
+    document.getElementById('stageCounter').textContent = `مرحله ${toFa(currentStageIdx + 1)} از ${toFa(total)}`;
+    document.getElementById('stageCategory').textContent = stage.category;
+    document.getElementById('progressFill').style.width = `${(currentStageIdx / total) * 100}%`;
+
+    const fb = document.getElementById('feedbackBox');
+    fb.classList.remove('show', 'is-correct', 'is-wrong');
+
+    const area = document.getElementById('gamePlayArea');
+    area.innerHTML = '';
+
+    if (stage.type === 'mcq') {
+      renderMCQ(stage, area);
+    } else if (stage.type === 'compass_mcq') {
+      renderCompassMCQ(stage, area);
+    } else if (stage.type === 'blank') {
+      renderBlank(stage, area);
+    } else if (stage.type === 'sort_part1') {
+      renderSort(stage, area, 'azar', '🏔️ جمهوری آذربایجان', 'arman', '⛰️ جمهوری ارمنستان');
+    } else if (stage.type === 'sort_part2') {
+      renderSort(stage, area, 'pak', '🇵🇰 جمهوری اسلامی پاکستان', 'turk', '🇹🇲 جمهوری ترکمنستان');
+    } else if (stage.type === 'truefalse') {
+      renderTrueFalse(stage, area);
+    } else if (stage.type === 'match') {
+      renderMatch(stage, area);
+    } else if (stage.type === 'multiselect') {
+      renderMultiSelect(stage, area);
+    }
+  }
+
+  // Compass + MCQ
+  function renderCompassMCQ(stage, container) {
+    const indexed = stage.options.map((opt, idx) => ({ text: opt, isCorrect: idx === stage.correctIndex }));
+    indexed.sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">جهت‌یابی همسایگان ایران</div>
+      <div class="compass-box">
+        <div class="comp-cell comp-empty"></div>
+        <div class="comp-cell">⬆️ شمال: ارمنستان، آذربایجان، ترکمنستان</div>
+        <div class="comp-cell comp-empty"></div>
+        <div class="comp-cell">➡️ شرق: افغانستان، پاکستان</div>
+        <div class="comp-cell comp-center">🇮🇷 ایران</div>
+        <div class="comp-cell">⬅️ غرب: ترکیه، عراق</div>
+        <div class="comp-cell comp-empty"></div>
+        <div class="comp-cell">⬇️ جنوب: خلیج فارس و دریای عمان</div>
+        <div class="comp-cell comp-empty"></div>
+      </div>
+      <div class="question-text">${stage.question}</div>
+      <div class="options-list" id="mcqOptions">
+        ${indexed.map(opt => `
+          <button class="option-btn" data-correct="${opt.isCorrect}" onclick="handleMCQ(this)">
+            <span>${opt.text}</span>
+            <span class="opt-icon">⚪</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // MCQ
+  function renderMCQ(stage, container) {
+    const indexed = stage.options.map((opt, idx) => ({ text: opt, isCorrect: idx === stage.correctIndex }));
+    indexed.sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">انتخاب بهترین پاسخ</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="options-list" id="mcqOptions">
+        ${indexed.map(opt => `
+          <button class="option-btn" data-correct="${opt.isCorrect}" onclick="handleMCQ(this)">
+            <span>${opt.text}</span>
+            <span class="opt-icon">⚪</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function handleMCQ(btn) {
+    const isCorrect = btn.getAttribute('data-correct') === 'true';
+    const allBtns = document.querySelectorAll('#mcqOptions .option-btn');
+    allBtns.forEach(b => {
+      b.disabled = true;
+      if (b.getAttribute('data-correct') === 'true') {
+        b.classList.add('correct');
+        b.querySelector('.opt-icon').textContent = '✅';
+      }
+    });
+
+    if (!isCorrect) {
+      btn.classList.add('wrong');
+      btn.querySelector('.opt-icon').textContent = '❌';
+    }
+    finishStage(isCorrect);
+  }
+
+  // Fill in the Blank
+  function renderBlank(stage, container) {
+    blankSelections = [];
+    const shuffledChips = [...stage.chips].sort(() => Math.random() - 0.5);
+
+    let sentenceHTML = '';
+    for (let i = 0; i < stage.sentenceParts.length; i++) {
+      sentenceHTML += stage.sentenceParts[i];
+      if (i < stage.blanksCount) {
+        sentenceHTML += `<span class="blank-slot" id="blankSlot${i}">...</span>`;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="stage-type-tag">تکمیل متن کتاب درسی</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="blank-sentence">${sentenceHTML}</div>
+      <div class="chips-wrap" id="chipsWrap">
+        ${shuffledChips.map(c => `<button class="chip-btn" onclick="selectBlankChip(this, '${c}')">${c}</button>`).join('')}
+      </div>
+      <button class="btn btn-outline" id="resetBlankBtn" onclick="renderStage()" style="margin-top:12px; padding:10px;">🔄 پاک کردن و انتخاب دوباره</button>
+    `;
+  }
+
+  function selectBlankChip(btn, word) {
+    const stage = gameStages[currentStageIdx];
+    if (blankSelections.length >= stage.blanksCount) return;
+
+    playTone('click');
+    const slotIdx = blankSelections.length;
+    document.getElementById(`blankSlot${slotIdx}`).textContent = word;
+    blankSelections.push(word);
+    btn.style.visibility = 'hidden';
+
+    if (blankSelections.length === stage.blanksCount) {
+      document.getElementById('resetBlankBtn').style.display = 'none';
+      const isCorrect = blankSelections.every((val, idx) => val === stage.correctAnswers[idx]);
+      for (let i = 0; i < stage.blanksCount; i++) {
+        const slot = document.getElementById(`blankSlot${i}`);
+        slot.textContent = stage.correctAnswers[i];
+        slot.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+        slot.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+      }
+      finishStage(isCorrect);
+    }
+  }
+
+  // Sorting
+  let sortConfig = {};
+  function renderSort(stage, container, keyA, labelA, keyB, labelB) {
+    sortSubIdx = 0;
+    sortMistakes = 0;
+    sortConfig = { keyA, labelA, keyB, labelB };
+    updateSortUI(stage, container);
+  }
+
+  function updateSortUI(stage, container) {
+    const item = stage.items[sortSubIdx];
+    container.innerHTML = `
+      <div class="stage-type-tag">دسته‌بندی (مورد ${toFa(sortSubIdx + 1)} از ${toFa(stage.items.length)})</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="sort-item-card">«${item.text}»</div>
+      <div class="sort-buckets">
+        <button class="bucket-btn bucket-a" onclick="handleSort('${sortConfig.keyA}')">
+          <span>${sortConfig.labelA}</span>
+        </button>
+        <button class="bucket-btn bucket-b" onclick="handleSort('${sortConfig.keyB}')">
+          <span>${sortConfig.labelB}</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function handleSort(chosenOwner) {
+    const stage = gameStages[currentStageIdx];
+    const currentItem = stage.items[sortSubIdx];
+    if (chosenOwner === currentItem.owner) {
+      playTone('correct');
+      sortSubIdx++;
+      if (sortSubIdx < stage.items.length) {
+        updateSortUI(stage, document.getElementById('gamePlayArea'));
+      } else {
+        finishStage(sortMistakes === 0);
+      }
+    } else {
+      playTone('wrong');
+      sortMistakes++;
+      const card = document.querySelector('.sort-item-card');
+      card.style.background = '#fee2e2';
+      card.style.borderColor = '#dc2626';
+      card.style.color = '#7f1d1d';
+      setTimeout(() => {
+        if (card) {
+          card.style.background = '';
+          card.style.borderColor = '';
+          card.style.color = '';
+        }
+      }, 450);
+    }
+  }
+
+  // True/False
+  function renderTrueFalse(stage, container) {
+    container.innerHTML = `
+      <div class="stage-type-tag">درست یا نادرست</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="blank-sentence" style="background:#f0fdfa; border-color:#0d9488;">${stage.statement}</div>
+      <div class="tf-grid" id="tfGrid">
+        <button class="tf-btn tf-true" onclick="handleTF(true)">
+          <span style="font-size:1.8rem;">✅</span>
+          <span>درست است</span>
+        </button>
+        <button class="tf-btn tf-false" onclick="handleTF(false)">
+          <span style="font-size:1.8rem;">❌</span>
+          <span>نادرست است</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function handleTF(userChoice) {
+    const stage = gameStages[currentStageIdx];
+    document.querySelectorAll('#tfGrid button').forEach(b => b.disabled = true);
+    finishStage(userChoice === stage.isTrue);
+  }
+
+  // Matching
+  function renderMatch(stage, container) {
+    selectedLeftIdx = null;
+    matchedCount = 0;
+    matchMistakes = 0;
+
+    const leftItems = stage.pairs.map((p, idx) => ({ text: p.left, idx }));
+    const rightItems = stage.pairs.map((p, idx) => ({ text: p.right, idx })).sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">وصل کردن مفاهیم مرتبط</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="match-grid">
+        <div class="match-col" id="leftCol">
+          ${leftItems.map(item => `<button class="match-card" data-idx="${item.idx}" onclick="selectMatchLeft(this, ${item.idx})">${item.text}</button>`).join('')}
+        </div>
+        <div class="match-col" id="rightCol">
+          ${rightItems.map(item => `<button class="match-card" data-idx="${item.idx}" onclick="selectMatchRight(this, ${item.idx})">${item.text}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function selectMatchLeft(btn, idx) {
+    if (btn.classList.contains('matched')) return;
+    playTone('click');
+    document.querySelectorAll('#leftCol .match-card').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedLeftIdx = idx;
+  }
+
+  function selectMatchRight(btn, rightIdx) {
+    if (btn.classList.contains('matched') || selectedLeftIdx === null) return;
+    const stage = gameStages[currentStageIdx];
+
+    if (selectedLeftIdx === rightIdx) {
+      playTone('correct');
+      const leftBtn = document.querySelector(`#leftCol .match-card[data-idx="${selectedLeftIdx}"]`);
+      leftBtn.classList.remove('selected');
+      leftBtn.classList.add('matched');
+      btn.classList.add('matched');
+      selectedLeftIdx = null;
+      matchedCount++;
+
+      if (matchedCount === stage.pairs.length) {
+        finishStage(matchMistakes === 0);
+      }
+    } else {
+      playTone('wrong');
+      matchMistakes++;
+      btn.classList.add('shake');
+      setTimeout(() => btn.classList.remove('shake'), 400);
+    }
+  }
+
+  // Multi-Select Checkboxes
+  function renderMultiSelect(stage, container) {
+    multiPicked = new Set();
+    const indexed = stage.options.map((opt, idx) => ({ ...opt, idx })).sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">انتخاب چندگانه (۳ مورد درست)</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="multi-list" id="multiList">
+        ${indexed.map(opt => `
+          <button class="multi-item" data-idx="${opt.idx}" data-correct="${opt.correct}" onclick="toggleMultiItem(this, ${opt.idx})">
+            <span class="check-box">⬜</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join('')}
+      </div>
+      <button class="btn btn-secondary" id="submitMultiBtn" onclick="submitMulti()" style="margin-top:14px;">بررسی انتخاب‌ها ✔️</button>
+    `;
+  }
+
+  function toggleMultiItem(btn, idx) {
+    if (btn.disabled) return;
+    playTone('click');
+    if (multiPicked.has(idx)) {
+      multiPicked.delete(idx);
+      btn.classList.remove('picked');
+      btn.querySelector('.check-box').textContent = '⬜';
+    } else {
+      multiPicked.add(idx);
+      btn.classList.add('picked');
+      btn.querySelector('.check-box').textContent = '☑️';
+    }
+  }
+
+  function submitMulti() {
+    const items = document.querySelectorAll('#multiList .multi-item');
+    document.getElementById('submitMultiBtn').style.display = 'none';
+    let allRight = true;
+
+    items.forEach(btn => {
+      btn.disabled = true;
+      const idx = parseInt(btn.getAttribute('data-idx'));
+      const isCorrect = btn.getAttribute('data-correct') === 'true';
+      const isPicked = multiPicked.has(idx);
+
+      btn.classList.remove('picked');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.querySelector('.check-box').textContent = '✅';
+      } else if (isPicked && !isCorrect) {
+        btn.classList.add('wrong');
+        btn.querySelector('.check-box').textContent = '❌';
+      }
+
+      if (isCorrect !== isPicked) {
+        allRight = false;
+      }
+    });
+
+    finishStage(allRight);
+  }
+
+  // Finish Stage
+  function finishStage(isSuccess) {
+    const stage = gameStages[currentStageIdx];
+    const fb = document.getElementById('feedbackBox');
+    const fbTitle = document.getElementById('feedbackTitle');
+    const fbExp = document.getElementById('feedbackExp');
+    const nextBtn = document.getElementById('nextStageBtn');
+
+    if (isSuccess) {
+      playTone('correct');
+      score += 10;
+      correctStagesCount++;
+      updateScoreUI();
+      fb.className = 'feedback-box show is-correct';
+      fbTitle.innerHTML = '🎉 آفرین! کاملاً درست بود (+۱۰ امتیاز)';
+    } else {
+      playTone('wrong');
+      score += 3;
+      updateScoreUI();
+      fb.className = 'feedback-box show is-wrong';
+      fbTitle.innerHTML = '💡 بیشتر دقت کن! (+۳ امتیاز تلاش)';
+    }
+
+    const cleanExp = isSuccess
+      ? stage.explanation
+      : stage.explanation
+          .replace(/آفرین[!]?\s*/g, '')
+          .replace(/عالی بود[!]?\s*/g, '')
+          .replace(/فوق‌العاده[!]?\s*/g, '')
+          .replace(/درست است[!]?\s*/g, '')
+          .trim();
+    fbExp.textContent = cleanExp;
+    nextBtn.innerHTML = currentStageIdx === gameStages.length - 1 ? 'مشاهده کارنامه نهایی 🏆' : 'مرحله بعدی ⬅️';
+
+    setTimeout(() => {
+      fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  function nextStage() {
+    playTone('click');
+    if (currentStageIdx < gameStages.length - 1) {
+      currentStageIdx++;
+      renderStage();
+    } else {
+      showFinalResult();
+    }
+  }
+
+  function showFinalResult() {
+    playTone('win');
+    document.getElementById('progressFill').style.width = '100%';
+    const maxScore = gameStages.length * 10;
+    document.getElementById('finalScoreDisplay').textContent = `${toFa(score)} از ${toFa(maxScore)}`;
+    document.getElementById('correctCountDisplay').textContent = `تعداد مراحل بدون خطا: ${toFa(correctStagesCount)} از ${toFa(gameStages.length)} مرحله`;
+
+    const starsEl = document.getElementById('finalStars');
+    const headlineEl = document.getElementById('resultHeadline');
+    const adviceEl = document.getElementById('resultAdvice');
+
+    if (correctStagesCount >= 8) {
+      starsEl.textContent = '⭐⭐⭐';
+      headlineEl.textContent = 'فوق‌العاده! کاوشگر کشورهای همسایه ایران';
+      adviceEl.textContent = 'تبریک! شما تمام مفاهیم هر دو بخش درس یازدهم (آذربایجان، ارمنستان، پاکستان و ترکمنستان) را به صورت کامل یاد گرفتید.';
+    } else if (correctStagesCount >= 5) {
+      starsEl.textContent = '⭐⭐';
+      headlineEl.textContent = 'بسیار خوب! تلاش عالی بود';
+      adviceEl.textContent = 'عملکرد خوبی داشتید. می‌توانید یک بار دیگر درسنامه را مرور کنید تا امتیاز کامل را به دست آورید.';
+    } else {
+      starsEl.textContent = '⭐';
+      headlineEl.textContent = 'شروع خوبی بود، دوباره تلاش کن!';
+      adviceEl.textContent = 'پیشنهاد می‌کنیم ابتدا کارت‌های درسنامه را با دقت مطالعه کنید و دوباره بازی را انجام دهید.';
+    }
+
+    showScreen('resultScreen');
+  }
+
+  function restartAll() {
+    playTone('click');
+    startGame();
+  }
+
+  function reviewLessonAgain() {
+    playTone('click');
+    startLesson();
+  }
+</script>
+</body>
+</html>
