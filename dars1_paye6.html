@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>بازی آموزشی مطالعات اجتماعی ششم - درس اول</title>
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #ccfbf1;
+    --secondary: #f59e0b;
+    --secondary-dark: #d97706;
+    --accent: #3b82f6;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg-grad-start: #f0fdfa;
+    --bg-grad-end: #e0f2fe;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: 'Vazirmatn', 'Vazir', 'IRANSans', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg-grad-start), var(--bg-grad-end));
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px;
+    line-height: 1.7;
+  }
+  .app-container {
+    width: 100%;
+    max-width: 540px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 24px);
+    position: relative;
+  }
+  .top-bar {
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top-bar-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
+  .score-badge {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1.5px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 18px;
+    animation: fadeIn 0.35s ease;
+  }
+  .screen.active {
+    display: flex;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .start-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 14px;
+  }
+  .hero-icon {
+    width: 96px;
+    height: 96px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border: 4px solid var(--primary);
+    margin: 4px 0;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.2);
+  }
+  .book-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+  .main-title {
+    font-size: 1.55rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .sub-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 400px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin: 6px 0;
+  }
+  .feature-item {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+  }
+  .btn-outline {
+    background: #f1f5f9;
+    color: var(--text-main);
+    border: 2px solid #cbd5e1;
+  }
+  .lesson-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .step-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    width: 24px;
+    border-radius: 6px;
+    background: var(--primary);
+  }
+  .lesson-card {
+    background: #f8fafc;
+    border: 2px solid #bae6fd;
+    border-radius: 20px;
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .lesson-card-badge {
+    align-self: flex-start;
+    background: #0284c7;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: bold;
+  }
+  .lesson-card-title {
+    font-size: 1.2rem;
+    color: #0f172a;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lesson-list li {
+    background: #fff;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border-right: 4px solid var(--primary);
+    font-size: 0.94rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .highlight-box {
+    background: #fef3c7;
+    border: 1.5px solid #f59e0b;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #78350f;
+    font-weight: bold;
+  }
+  .nav-row {
+    display: flex;
+    gap: 10px;
+  }
+  .progress-wrap {
+    margin-bottom: 14px;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .stage-type-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 13px 16px;
+    text-align: right;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0fdfa;
+  }
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+  .option-btn:disabled {
+    cursor: default;
+  }
+  .blank-sentence {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 1.02rem;
+    font-weight: bold;
+    line-height: 2;
+    margin-bottom: 14px;
+    border: 2px dashed #94a3b8;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 110px;
+    padding: 2px 12px;
+    background: #fff;
+    border-bottom: 3px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary-dark);
+    text-align: center;
+    margin: 0 4px;
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .chip-btn {
+    background: #fff;
+    border: 2px solid var(--primary);
+    color: var(--primary-dark);
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+  }
+  .chip-btn:active {
+    transform: scale(0.95);
+  }
+  .sort-item-card {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 2px solid #3b82f6;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-bottom: 14px;
+  }
+  .sort-buckets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .bucket-btn {
+    background: #fff;
+    border: 2.5px solid #94a3b8;
+    border-radius: 18px;
+    padding: 18px 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .bucket-btn:active {
+    transform: scale(0.96);
+  }
+  .bucket-good {
+    border-color: #0d9488;
+    color: #0f766e;
+    background: #f0fdfa;
+  }
+  .bucket-bad {
+    border-color: #d97706;
+    color: #92400e;
+    background: #fffbeb;
+  }
+  .tf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .tf-btn {
+    padding: 18px;
+    border-radius: 18px;
+    border: 2.5px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+  }
+  .tf-true {
+    border-color: #16a34a;
+    color: #15803d;
+    background: #f0fdf4;
+  }
+  .tf-false {
+    border-color: #dc2626;
+    color: #b91c1c;
+    background: #fef2f2;
+  }
+  .multi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .multi-item {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: bold;
+    text-align: right;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .multi-item.picked {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0c4a6e;
+  }
+  .multi-item.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+  .multi-item.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn 0.3s ease;
+  }
+  .feedback-box.show {
+    display: flex;
+  }
+  .feedback-box.is-correct {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+  .feedback-box.is-wrong {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+    color: #7f1d1d;
+  }
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .feedback-exp {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .result-box {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 14px;
+  }
+  .stars-row {
+    font-size: 2.6rem;
+    letter-spacing: 4px;
+  }
+  .final-score-card {
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 16px 24px;
+    width: 100%;
+  }
+  .final-score-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+  }
+  .certificate-note {
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #78350f;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="top-bar">
+    <div class="top-bar-title">
+      <span>📘</span>
+      <span>مطالعات اجتماعی ششم</span>
+    </div>
+    <div class="top-controls">
+      <div class="score-badge" id="scoreBadge" style="display:none;">
+        <span>⭐</span>
+        <span id="scoreText">۰</span>
+      </div>
+      <button class="icon-btn" id="lessonQuickBtn" title="مرور درسنامه" style="display:none;" onclick="openLessonFromGame()">📖</button>
+      <button class="icon-btn" id="soundBtn" title="قطع و وصل صدا" onclick="toggleSound()">🔊</button>
+    </div>
+  </div>
+
+  <!-- Screen 1: Start Screen -->
+  <div class="screen active" id="startScreen">
+    <div class="start-hero">
+      <div class="hero-icon">🤝</div>
+      <div class="book-tag">مطالعات اجتماعی پایه ششم • فصل اول</div>
+      <h1 class="main-title">درس ۱: دوستی</h1>
+      <p class="sub-desc">ابتدا نکات طلایی درس اول را با هم مرور می‌کنیم و سپس وارد ۸ چالش متنوع و هیجان‌انگیز می‌شویم!</p>
+      
+      <div class="features-grid">
+        <div class="feature-item">📖 درسنامه دقیق کتاب</div>
+        <div class="feature-item">🧩 ۸ مرحله متنوع</div>
+        <div class="feature-item">💡 توضیح آموزشی پاسخ‌ها</div>
+        <div class="feature-item">🏆 کارنامه و امتیازدهی</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startLesson()">
+        <span>شروع یادگیری و بازی</span>
+        <span>⬅️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Screen 2: Lesson Summary Screen -->
+  <div class="screen" id="lessonScreen">
+    <div class="lesson-header">
+      <span style="font-weight:800; color:var(--primary-dark);">📖 مرور درسنامه کتاب</span>
+      <div class="step-dots" id="lessonDots"></div>
+    </div>
+
+    <div class="lesson-card" id="lessonCardContent"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" id="prevLessonBtn" onclick="prevLesson()" style="flex:1;">قبلی</button>
+      <button class="btn btn-primary" id="nextLessonBtn" onclick="nextLesson()" style="flex:2;">بعدی ⬅️</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Game Screen -->
+  <div class="screen" id="gameScreen">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="stageCounter">مرحله ۱ از ۸</span>
+        <span id="stageCategory">چالش آموزشی</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div id="gamePlayArea" style="flex:1; display:flex; flex-direction:column;"></div>
+
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div class="feedback-exp" id="feedbackExp"></div>
+      <button class="btn btn-primary" id="nextStageBtn" onclick="nextStage()" style="margin-top:6px;">مرحله بعدی ⬅️</button>
+    </div>
+  </div>
+
+  <!-- Screen 4: Result Screen -->
+  <div class="screen" id="resultScreen">
+    <div class="result-box">
+      <div class="stars-row" id="finalStars">⭐⭐⭐</div>
+      <h2 class="main-title" id="resultHeadline">آفرین قهرمان دوستی!</h2>
+      <div class="final-score-card">
+        <div style="font-size:0.9rem; color:var(--text-muted); font-weight:bold;">امتیاز نهایی شما در درس اول</div>
+        <div class="final-score-num" id="finalScoreDisplay">۸۰ از ۸۰</div>
+        <div style="font-size:0.88rem; margin-top:4px; font-weight:bold;" id="correctCountDisplay">پاسخ درست: ۸ از ۸ مرحله</div>
+      </div>
+      <div class="certificate-note" id="resultAdvice">
+        شما به خوبی با اهمیت دوستی، ملاک‌های انتخاب دوست خوب و توصیه‌های پیشوایان دینی آشنا شدید.
+      </div>
+      <button class="btn btn-secondary" onclick="restartAll()">🔄 بازی مجدد از ابتدا</button>
+      <button class="btn btn-outline" onclick="reviewLessonAgain()">📖 مرور دوباره درسنامه</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toFa(num) {
+    const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    return num.toString().replace(/\d/g, x => faDigits[x]);
+  }
+
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    } else if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'win') {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(freq, now + idx * 0.12);
+        g.gain.setValueAtTime(0.15, now + idx * 0.12);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+        o.start(now + idx * 0.12);
+        o.stop(now + idx * 0.12 + 0.35);
+      });
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) playTone('click');
+  }
+
+  const lessonSlides = [
+    {
+      badge: "کارت ۱ از ۵ • صفحه ۱۲ کتاب",
+      title: "🌱 دوستی یک نیاز فطری است",
+      points: [
+        "انسان موجودی <strong>اجتماعی</strong> است و نمی‌تواند تنها زندگی کند؛ تنهایی برای انسان‌ها احساس ناخوشایندی است.",
+        "دوستی یکی از مهم‌ترین نیازهای ما به شمار می‌رود؛ همه ما نیاز داریم دوستانی داشته باشیم تا هم به آن‌ها محبت کنیم و هم مورد توجه و مهربانی قرار بگیریم.",
+        "خداوند در سرشت ما انسان‌ها میل به <strong>محبّت کردن و محبّت دیدن</strong> و نیاز به برقراری ارتباط با دیگران را قرار داده است."
+      ],
+      tip: "نکته طلایی: صحبت کردن با دوست عاقل و صبور باعث می‌شود احساس سبکی و آرامش کنیم."
+    },
+    {
+      badge: "کارت ۲ از ۵ • صفحه ۱۲ کتاب",
+      title: "✨ اهمیت و فواید داشتن دوستان خوب",
+      points: [
+        "انسان از صحبت کردن و همنشینی با دوستان خوب لذت می‌برد و شادی‌ها و ناراحتی‌های خود را با آن‌ها در میان می‌گذارد.",
+        "از طریق همنشینی و گفت‌وگو با دوستان خوب، <strong>چیزهای جدیدی یاد می‌گیریم</strong> و به آگاهی‌های خود می‌افزاییم.",
+        "همه ما در زندگی به کمک دیگران نیاز داریم و دوستان خوب در مشکلات به ما یاری می‌رسانند."
+      ],
+      tip: "نکته طلایی: دوستان خوب هم در شادی‌ها همراه‌اند و هم در مشکلات تکیه‌گاه و یاور ما هستند."
+    },
+    {
+      badge: "کارت ۳ از ۵ • صفحه ۱۳ کتاب",
+      title: "🧭 چرا انتخاب دوست یک موضوع مهم است؟",
+      points: [
+        "رفتار و اخلاق دوستان در ما تأثیر می‌گذارد و ما نیز تأثیراتی بر دوستان خود داریم.",
+        "با هر کسی نمی‌توان دوستی کرد و همه افراد برای دوستی و رفاقت شایستگی ندارند.",
+        "یک دوست می‌تواند مسیر آینده و زندگی دوستش را به سوی <strong>موفقیت و سعادت</strong> تغییر دهد یا برعکس موجب ناراحتی و سرشکستگی او شود."
+      ],
+      tip: "نکته طلایی: قبل از دوستی با دیگران باید ملاک‌ها و معیارهای درستی برای شناخت دوست خوب داشته باشیم."
+    },
+    {
+      badge: "کارت ۴ از ۵ • صفحه ۱۳ و ۱۴ کتاب",
+      title: "📜 ویژگی‌های دوست خوب در کلام امام علی (ع)",
+      points: [
+        "<strong>خیرخواه و راهنما:</strong> کسی را برای دوستی انتخاب کن که تو را از بدی‌ها و کارهای نامناسب باز دارد و سبب پیشرفت تو شود.",
+        "<strong>صادق و یکرنگ:</strong> دوست کسی است که در پشت سر هم صادق باشد و حقوق دوست خود را صادقانه رعایت کند.",
+        "<strong>خوش‌اخلاق و باادب:</strong> امام علی (ع) می‌فرمایند: «هر کس ادب ندارد، عقل هم ندارد.»"
+      ],
+      tip: "نکته طلایی: حضرت علی (ع) فرمودند: «با نیکان همدلی و رفاقت کن تا از آنان باشی و از بدان جدا شو تا از آنان نباشی.»"
+    },
+    {
+      badge: "کارت ۵ از ۵ • صفحه ۱۴ کتاب",
+      title: "🚫 پرهیز از افراد نامناسب و دوستی‌های اینترنتی",
+      points: [
+        "پیشوایان دینی توصیه می‌کنند با افراد <strong>عاقل، باایمان و نیکوکار</strong> دوستی کنیم و از دوستی با افراد <strong>دروغگو، بخیل و سخن‌چین</strong> خودداری کنیم.",
+        "پیامبر اکرم (ص) می‌فرمایند: «بدترین افراد کسانی هستند که میان مردم سخن‌چینی می‌کنند و بین دوستان جدایی می‌اندازند.»",
+        "به افراد ناشناس در اینترنت که از فضای مجازی برای دوست‌یابی نادرست استفاده می‌کنند، <strong>نباید اعتماد کرد</strong>."
+      ],
+      tip: "حالا که درسنامه درس اول را کامل خواندی، آماده‌ای وارد ۸ چالش بازی شوی!"
+    }
+  ];
+
+  const gameStages = [
+    {
+      type: "blank",
+      category: "چالش ۱ • تکمیل متن کتاب",
+      question: "جاهای خالی را با کلمات مناسب از متن صفحه ۱۲ کتاب درسی کامل کنید:",
+      sentenceParts: ["انسان موجودی ", " است و خداوند در سرشت ما میل به محبت کردن و ", " را قرار داده است؛ همچنین صحبت کردن با دوست عاقل و صبور باعث ", " می‌شود."],
+      blanksCount: 3,
+      chips: ["اجتماعی", "محبت دیدن", "سبکی و آرامش", "گوشه‌گیری"],
+      correctAnswers: ["اجتماعی", "محبت دیدن", "سبکی و آرامش"],
+      explanation: "بر اساس صفحه ۱۲ کتاب درسی، انسان موجودی اجتماعی است، خداوند در سرشت ما میل به محبت کردن و محبت دیدن قرار داده و صحبت با دوست عاقل و صبور باعث سبکی و آرامش می‌شود."
+    },
+    {
+      type: "sort",
+      category: "چالش ۲ • قطب‌نمای انتخاب دوست",
+      question: "بر اساس صفحه ۱۴ کتاب، کدام ویژگی مربوط به «دوست شایسته و خوب» است و کدام مربوط به «افرادی که باید از دوستی با آن‌ها پرهیز کرد» است؟",
+      items: [
+        { text: "عاقل، باایمان، نیکوکار و خیرخواه", owner: "good" },
+        { text: "سخن‌چین که بین دوستان جدایی می‌اندازد", owner: "bad" },
+        { text: "صادق و یکرنگ در حضور و پشت سر", owner: "good" },
+        { text: "دروغگو، بخیل و بی‌ادب", owner: "bad" }
+      ],
+      explanation: "طبق صفحه ۱۴ کتاب، باید با افراد عاقل، باایمان، نیکوکار و یکرنگ دوستی کنیم و از دوستی با افراد دروغگو، بخیل و سخن‌چین خودداری نماییم."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۳ • کلام گوهربار پیشوایان دینی",
+      question: "بر اساس جدول صفحه ۱۴ کتاب، از سخن حضرت علی (ع) که می‌فرمایند: «دوست کسی است که در پشت سر هم، صادق باشد» چه نتیجه‌ای می‌گیریم؟",
+      options: [
+        "دوست خوب با ما صادق و یکرنگ است و حقوق دوستی را رعایت می‌کند",
+        "دوست خوب فقط در حضور ما از ما تعریف می‌کند",
+        "دوست خوب تمام کارهای اشتباه ما را تأیید می‌کند",
+        "دوست خوب هرگز از ما انتقاد نمی‌کند"
+      ],
+      correctIndex: 0,
+      explanation: "آفرین! در جدول صفحه ۱۴ کتاب، نتیجه این سخن امام علی (ع) این است که «دوست خوب با شما صادق و یکرنگ است»."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۴ • پیام اشعار ادب فارسی (فعالیت ۴ کتاب)",
+      question: "سعدی در شعر صفحه ۱۴ کتاب می‌فرماید: «همنشین تو از تو بِه باید / تا تو را عقل و دین بیفزاید». منظور شاعر از این بیت چیست؟",
+      options: [
+        "باید با کسانی دوستی کنیم که از نظر اخلاق، دانایی و ایمان از ما بهتر باشند تا باعث پیشرفت ما شوند",
+        "باید با هر کسی که هم‌محله‌ای ماست بدون شناخت دوستی کنیم",
+        "دوست خوب کسی است که فقط در بازی و تفریح همراه ما باشد",
+        "رفتار و اخلاق دوستان هیچ تأثیری بر آینده و زندگی ما ندارد"
+      ],
+      correctIndex: 0,
+      explanation: "دقیقاً درست است! طبق فعالیت ۴ صفحه ۱۴ کتاب، همنشینی با دوستان دانا و باایمان سبب افزایش عقل، ایمان و پیشرفت ما می‌شود."
+    },
+    {
+      type: "truefalse",
+      category: "چالش ۵ • امنیت در فضای مجازی (فعالیت ۲ کتاب)",
+      question: "درست یا نادرست بودن این جمله را بر اساس فعالیت ۲ صفحه ۱۴ کتاب مشخص کنید:",
+      statement: "«اگر در اینترنت و شبکه‌های اجتماعی فردی ناشناس پیام داد و ابراز مهربانی کرد، می‌توانیم به او اعتماد کنیم و با او دوست صمیمی شویم.»",
+      isTrue: false,
+      explanation: "طبق فعالیت ۲ (صفحه ۱۴ کتاب)، استفاده نادرست عده‌ای از اینترنت برای دوست‌یابی خطرناک است و به هیچ عنوان نباید به افراد ناشناس در اینترنت اعتماد کرد."
+    },
+    {
+      type: "multiselect",
+      category: "چالش ۶ • مزایا و فواید دوستی",
+      question: "بر اساس متن صفحه ۱۲ کتاب درسی، کدام موارد جزء مزایا و فواید داشتن دوستان خوب هستند؟ (۳ گزینه درست را انتخاب کنید):",
+      options: [
+        { text: "یاد گرفتن چیزهای جدید و افزودن به آگاهی‌های خود از طریق گفت‌وگو", correct: true },
+        { text: "در میان گذاشتن شادی‌ها و ناراحتی‌ها و احساس سبکی و آرامش", correct: true },
+        { text: "یاری گرفتن از دوستان هنگام روبه‌رو شدن با مشکلات زندگی", correct: true },
+        { text: "تقلید کورکورانه از تمام رفتارهای دوستان بدون فکر کردن", correct: false }
+      ],
+      explanation: "عالی بود! طبق صفحه ۱۲ کتاب، لذت بردن از همنشینی، یادگیری چیزهای جدید و یاری گرفتن در مشکلات سه فایده مهم داشتن دوستان خوب هستند."
+    },
+    {
+      type: "mcq",
+      category: "چالش ۷ • سخن پیامبر اکرم (ص)",
+      question: "طبق صفحه ۱۴ کتاب، پیامبر گرامی اسلام حضرت محمد (ص) چه کسانی را «بدترین افراد» معرفی کرده‌اند؟",
+      options: [
+        "کسانی که میان مردم سخن‌چینی می‌کنند و بین دوستان جدایی می‌اندازند",
+        "کسانی که دوستانشان را از کارهای نادرست باز می‌دارند",
+        "کسانی که اشتباه دوستشان را با مهربانی به او یادآوری می‌کنند",
+        "کسانی که با پدر و مادر خود درباره انتخاب دوست مشورت می‌کنند"
+      ],
+      correctIndex: 0,
+      explanation: "طبق حدیث صفحه ۱۴ کتاب، پیامبر اکرم (ص) فرمودند: «بدترین افراد کسانی هستند که میان مردم سخن‌چینی می‌کنند و بین دوستان جدایی می‌اندازند.»"
+    },
+    {
+      type: "mcq",
+      category: "چالش ۸ • تأثیر دوست بر آینده",
+      question: "چرا در صفحه ۱۳ کتاب تأکید شده است که «انتخاب دوست یک موضوع بسیار مهم است»؟",
+      options: [
+        "چون رفتار و اخلاق دوستان در ما تأثیر می‌گذارد و می‌تواند مسیر آینده ما را به سوی سعادت یا سرشکستگی تغییر دهد",
+        "چون هر چه تعداد دوستان ما بیشتر باشد حتماً انسان موفق‌تری هستیم",
+        "چون دوستان ما باید دقیقاً هم‌سن و هم‌قد ما باشند",
+        "چون بدون داشتن دوست نمی‌توانیم درس‌های مدرسه را بخوانیم"
+      ],
+      correctIndex: 0,
+      explanation: "آفرین! طبق صفحه ۱۳ کتاب، رفتار دوستان در ما تأثیر می‌گذارد و یک دوست می‌تواند مسیر آینده را به سوی موفقیت و سعادت یا ناراحتی و سرشکستگی تغییر دهد."
+    }
+  ];
+
+  let currentLessonIdx = 0;
+  let currentStageIdx = 0;
+  let score = 0;
+  let correctStagesCount = 0;
+  let returnToGameAfterLesson = false;
+
+  let blankSelections = [];
+  let sortSubIdx = 0;
+  let sortMistakes = 0;
+  let multiPicked = new Set();
+
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function updateScoreUI() {
+    document.getElementById('scoreText').textContent = toFa(score);
+  }
+
+  function startLesson() {
+    playTone('click');
+    returnToGameAfterLesson = false;
+    currentLessonIdx = 0;
+    document.getElementById('scoreBadge').style.display = 'none';
+    document.getElementById('lessonQuickBtn').style.display = 'none';
+    renderLessonSlide();
+    showScreen('lessonScreen');
+  }
+
+  function openLessonFromGame() {
+    playTone('click');
+    returnToGameAfterLesson = true;
+    currentLessonIdx = 0;
+    renderLessonSlide();
+    showScreen('lessonScreen');
+  }
+
+  function renderLessonSlide() {
+    const slide = lessonSlides[currentLessonIdx];
+    const dotsWrap = document.getElementById('lessonDots');
+    dotsWrap.innerHTML = lessonSlides.map((_, i) =>
+      `<div class="dot ${i === currentLessonIdx ? 'active' : ''}"></div>`
+    ).join('');
+
+    const card = document.getElementById('lessonCardContent');
+    card.innerHTML = `
+      <div class="lesson-card-badge">${slide.badge}</div>
+      <div class="lesson-card-title">${slide.title}</div>
+      <ul class="lesson-list">
+        ${slide.points.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+      <div class="highlight-box">💡 ${slide.tip}</div>
+    `;
+
+    const prevBtn = document.getElementById('prevLessonBtn');
+    const nextBtn = document.getElementById('nextLessonBtn');
+    prevBtn.style.visibility = currentLessonIdx === 0 ? 'hidden' : 'visible';
+
+    if (currentLessonIdx === lessonSlides.length - 1) {
+      nextBtn.innerHTML = returnToGameAfterLesson ? 'بازگشت به بازی 🎮' : 'شروع چالش‌های بازی 🎮';
+      nextBtn.className = 'btn btn-secondary';
+    } else {
+      nextBtn.innerHTML = 'کارت بعدی ⬅️';
+      nextBtn.className = 'btn btn-primary';
+    }
+  }
+
+  function prevLesson() {
+    if (currentLessonIdx > 0) {
+      playTone('click');
+      currentLessonIdx--;
+      renderLessonSlide();
+    }
+  }
+
+  function nextLesson() {
+    playTone('click');
+    if (currentLessonIdx < lessonSlides.length - 1) {
+      currentLessonIdx++;
+      renderLessonSlide();
+    } else {
+      if (returnToGameAfterLesson) {
+        showScreen('gameScreen');
+      } else {
+        startGame();
+      }
+    }
+  }
+
+  function startGame() {
+    currentStageIdx = 0;
+    score = 0;
+    correctStagesCount = 0;
+    updateScoreUI();
+    document.getElementById('scoreBadge').style.display = 'flex';
+    document.getElementById('lessonQuickBtn').style.display = 'flex';
+    renderStage();
+    showScreen('gameScreen');
+  }
+
+  function renderStage() {
+    const stage = gameStages[currentStageIdx];
+    const total = gameStages.length;
+
+    document.getElementById('stageCounter').textContent = `مرحله ${toFa(currentStageIdx + 1)} از ${toFa(total)}`;
+    document.getElementById('stageCategory').textContent = stage.category;
+    document.getElementById('progressFill').style.width = `${(currentStageIdx / total) * 100}%`;
+
+    const fb = document.getElementById('feedbackBox');
+    fb.classList.remove('show', 'is-correct', 'is-wrong');
+
+    const area = document.getElementById('gamePlayArea');
+    area.innerHTML = '';
+
+    if (stage.type === 'mcq') {
+      renderMCQ(stage, area);
+    } else if (stage.type === 'blank') {
+      renderBlank(stage, area);
+    } else if (stage.type === 'sort') {
+      renderSort(stage, area);
+    } else if (stage.type === 'truefalse') {
+      renderTrueFalse(stage, area);
+    } else if (stage.type === 'multiselect') {
+      renderMultiSelect(stage, area);
+    }
+  }
+
+  function renderMCQ(stage, container) {
+    const indexed = stage.options.map((opt, idx) => ({ text: opt, isCorrect: idx === stage.correctIndex }));
+    indexed.sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">انتخاب بهترین پاسخ</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="options-list" id="mcqOptions">
+        ${indexed.map(opt => `
+          <button class="option-btn" data-correct="${opt.isCorrect}" onclick="handleMCQ(this)">
+            <span>${opt.text}</span>
+            <span class="opt-icon">⚪</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function handleMCQ(btn) {
+    const isCorrect = btn.getAttribute('data-correct') === 'true';
+    const allBtns = document.querySelectorAll('#mcqOptions .option-btn');
+    allBtns.forEach(b => {
+      b.disabled = true;
+      if (b.getAttribute('data-correct') === 'true') {
+        b.classList.add('correct');
+        b.querySelector('.opt-icon').textContent = '✅';
+      }
+    });
+
+    if (!isCorrect) {
+      btn.classList.add('wrong');
+      btn.querySelector('.opt-icon').textContent = '❌';
+    }
+    finishStage(isCorrect);
+  }
+
+  function renderBlank(stage, container) {
+    blankSelections = [];
+    const shuffledChips = [...stage.chips].sort(() => Math.random() - 0.5);
+
+    let sentenceHTML = '';
+    for (let i = 0; i < stage.sentenceParts.length; i++) {
+      sentenceHTML += stage.sentenceParts[i];
+      if (i < stage.blanksCount) {
+        sentenceHTML += `<span class="blank-slot" id="blankSlot${i}">...</span>`;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="stage-type-tag">تکمیل متن کتاب درسی</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="blank-sentence">${sentenceHTML}</div>
+      <div class="chips-wrap" id="chipsWrap">
+        ${shuffledChips.map(c => `<button class="chip-btn" onclick="selectBlankChip(this, '${c}')">${c}</button>`).join('')}
+      </div>
+      <button class="btn btn-outline" id="resetBlankBtn" onclick="renderStage()" style="margin-top:12px; padding:10px;">🔄 پاک کردن و انتخاب دوباره</button>
+    `;
+  }
+
+  function selectBlankChip(btn, word) {
+    const stage = gameStages[currentStageIdx];
+    if (blankSelections.length >= stage.blanksCount) return;
+
+    playTone('click');
+    const slotIdx = blankSelections.length;
+    document.getElementById(`blankSlot${slotIdx}`).textContent = word;
+    blankSelections.push(word);
+    btn.style.visibility = 'hidden';
+
+    if (blankSelections.length === stage.blanksCount) {
+      document.getElementById('resetBlankBtn').style.display = 'none';
+      const isCorrect = blankSelections.every((val, idx) => val === stage.correctAnswers[idx]);
+      for (let i = 0; i < stage.blanksCount; i++) {
+        const slot = document.getElementById(`blankSlot${i}`);
+        slot.textContent = stage.correctAnswers[i];
+        slot.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+        slot.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+      }
+      finishStage(isCorrect);
+    }
+  }
+
+  function renderSort(stage, container) {
+    sortSubIdx = 0;
+    sortMistakes = 0;
+    updateSortUI(stage, container);
+  }
+
+  function updateSortUI(stage, container) {
+    const item = stage.items[sortSubIdx];
+    container.innerHTML = `
+      <div class="stage-type-tag">دسته‌بندی (مورد ${toFa(sortSubIdx + 1)} از ${toFa(stage.items.length)})</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="sort-item-card">«${item.text}»</div>
+      <div class="sort-buckets">
+        <button class="bucket-btn bucket-good" onclick="handleSort('good')">
+          <span style="font-size:2rem;">🌟</span>
+          <span>دوست خوب و شایسته</span>
+        </button>
+        <button class="bucket-btn bucket-bad" onclick="handleSort('bad')">
+          <span style="font-size:2rem;">🚫</span>
+          <span>پرهیز از دوستی</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function handleSort(chosenOwner) {
+    const stage = gameStages[currentStageIdx];
+    const currentItem = stage.items[sortSubIdx];
+    if (chosenOwner === currentItem.owner) {
+      playTone('correct');
+      sortSubIdx++;
+      if (sortSubIdx < stage.items.length) {
+        updateSortUI(stage, document.getElementById('gamePlayArea'));
+      } else {
+        finishStage(sortMistakes === 0);
+      }
+    } else {
+      playTone('wrong');
+      sortMistakes++;
+      const card = document.querySelector('.sort-item-card');
+      card.style.background = '#fee2e2';
+      card.style.borderColor = '#dc2626';
+      card.style.color = '#7f1d1d';
+      setTimeout(() => {
+        if (card) {
+          card.style.background = '';
+          card.style.borderColor = '';
+          card.style.color = '';
+        }
+      }, 450);
+    }
+  }
+
+  function renderTrueFalse(stage, container) {
+    container.innerHTML = `
+      <div class="stage-type-tag">درست یا نادرست</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="blank-sentence" style="background:#fffbeb; border-color:#f59e0b;">${stage.statement}</div>
+      <div class="tf-grid" id="tfGrid">
+        <button class="tf-btn tf-true" onclick="handleTF(true)">
+          <span style="font-size:1.8rem;">✅</span>
+          <span>درست است</span>
+        </button>
+        <button class="tf-btn tf-false" onclick="handleTF(false)">
+          <span style="font-size:1.8rem;">❌</span>
+          <span>نادرست است</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function handleTF(userChoice) {
+    const stage = gameStages[currentStageIdx];
+    document.querySelectorAll('#tfGrid button').forEach(b => b.disabled = true);
+    finishStage(userChoice === stage.isTrue);
+  }
+
+  function renderMultiSelect(stage, container) {
+    multiPicked = new Set();
+    const indexed = stage.options.map((opt, idx) => ({ ...opt, idx })).sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <div class="stage-type-tag">انتخاب چندگانه (۳ مورد درست)</div>
+      <div class="question-text">${stage.question}</div>
+      <div class="multi-list" id="multiList">
+        ${indexed.map(opt => `
+          <button class="multi-item" data-idx="${opt.idx}" data-correct="${opt.correct}" onclick="toggleMultiItem(this, ${opt.idx})">
+            <span class="check-box">⬜</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join('')}
+      </div>
+      <button class="btn btn-secondary" id="submitMultiBtn" onclick="submitMulti()" style="margin-top:14px;">بررسی انتخاب‌ها ✔️</button>
+    `;
+  }
+
+  function toggleMultiItem(btn, idx) {
+    if (btn.disabled) return;
+    playTone('click');
+    if (multiPicked.has(idx)) {
+      multiPicked.delete(idx);
+      btn.classList.remove('picked');
+      btn.querySelector('.check-box').textContent = '⬜';
+    } else {
+      multiPicked.add(idx);
+      btn.classList.add('picked');
+      btn.querySelector('.check-box').textContent = '☑️';
+    }
+  }
+
+  function submitMulti() {
+    const items = document.querySelectorAll('#multiList .multi-item');
+    document.getElementById('submitMultiBtn').style.display = 'none';
+    let allRight = true;
+
+    items.forEach(btn => {
+      btn.disabled = true;
+      const idx = parseInt(btn.getAttribute('data-idx'));
+      const isCorrect = btn.getAttribute('data-correct') === 'true';
+      const isPicked = multiPicked.has(idx);
+
+      btn.classList.remove('picked');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.querySelector('.check-box').textContent = '✅';
+      } else if (isPicked && !isCorrect) {
+        btn.classList.add('wrong');
+        btn.querySelector('.check-box').textContent = '❌';
+      }
+
+      if (isCorrect !== isPicked) {
+        allRight = false;
+      }
+    });
+
+    finishStage(allRight);
+  }
+
+  function finishStage(isSuccess) {
+    const stage = gameStages[currentStageIdx];
+    const fb = document.getElementById('feedbackBox');
+    const fbTitle = document.getElementById('feedbackTitle');
+    const fbExp = document.getElementById('feedbackExp');
+    const nextBtn = document.getElementById('nextStageBtn');
+
+    let expText = stage.explanation;
+    if (isSuccess) {
+      playTone('correct');
+      score += 10;
+      correctStagesCount++;
+      updateScoreUI();
+      fb.className = 'feedback-box show is-correct';
+      fbTitle.innerHTML = '🎉 آفرین! کاملاً درست بود (+۱۰ امتیاز)';
+    } else {
+      playTone('wrong');
+      score += 3;
+      updateScoreUI();
+      fb.className = 'feedback-box show is-wrong';
+      fbTitle.innerHTML = '📌 توضیح پاسخ (+۳ امتیاز تلاش)';
+      expText = expText.replace(/^(آفرین|عالی بود|عالی|دقیقاً درست است|کاملاً درست است|بسیار خوب)[!،.]*\s*/g, '');
+    }
+
+    fbExp.textContent = expText;
+    nextBtn.innerHTML = currentStageIdx === gameStages.length - 1 ? 'مشاهده کارنامه نهایی 🏆' : 'مرحله بعدی ⬅️';
+
+    setTimeout(() => {
+      fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  function nextStage() {
+    playTone('click');
+    if (currentStageIdx < gameStages.length - 1) {
+      currentStageIdx++;
+      renderStage();
+    } else {
+      showFinalResult();
+    }
+  }
+
+  function showFinalResult() {
+    playTone('win');
+    document.getElementById('progressFill').style.width = '100%';
+    const maxScore = gameStages.length * 10;
+    document.getElementById('finalScoreDisplay').textContent = `${toFa(score)} از ${toFa(maxScore)}`;
+    document.getElementById('correctCountDisplay').textContent = `تعداد مراحل بدون خطا: ${toFa(correctStagesCount)} از ${toFa(gameStages.length)} مرحله`;
+
+    const starsEl = document.getElementById('finalStars');
+    const headlineEl = document.getElementById('resultHeadline');
+    const adviceEl = document.getElementById('resultAdvice');
+
+    if (correctStagesCount >= 7) {
+      starsEl.textContent = '⭐⭐⭐';
+      headlineEl.textContent = 'فوق‌العاده! قهرمان انتخاب دوست خوب';
+      adviceEl.textContent = 'تبریک! شما تمام مفاهیم درس اول را به صورت کامل یاد گرفتید و آماده یادگیری درس دوم هستید.';
+    } else if (correctStagesCount >= 4) {
+      starsEl.textContent = '⭐⭐';
+      headlineEl.textContent = 'بسیار خوب! تلاشت عالی بود';
+      adviceEl.textContent = 'عملکرد خوبی داشتید. می‌توانید یک بار دیگر درسنامه را مرور کنید تا امتیاز کامل را به دست آورید.';
+    } else {
+      starsEl.textContent = '⭐';
+      headlineEl.textContent = 'شروع خوبی بود، دوباره تلاش کن!';
+      adviceEl.textContent = 'پیشنهاد می‌کنیم ابتدا کارت‌های درسنامه را با دقت مطالعه کنید و دوباره بازی را انجام دهید.';
+    }
+
+    showScreen('resultScreen');
+  }
+
+  function restartAll() {
+    playTone('click');
+    startGame();
+  }
+
+  function reviewLessonAgain() {
+    playTone('click');
+    startLesson();
+  }
+</script>
+</body>
+</html>
